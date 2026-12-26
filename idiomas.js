@@ -112,7 +112,7 @@ const TRADUCOES = {
   'Do envio das fotos ao Pix recebido, com a escolha pronta para o Lightroom.': ['From upload to payment, with the selection ready for Lightroom.', 'De la subida de las fotos al pago, con la selección lista para Lightroom.'],
   'Vídeo de apresentação da Foco50': ['Foco50 presentation video', 'Video de presentación de Foco50'],
   'Assistir com som': ['Watch with sound', 'Ver con sonido'],
-  'Narração em português, com legendas. As telas são ilustrativas.': ['Narrated in Portuguese, with English subtitles. It shows Pix, the instant payment used in Brazil. Screens are illustrative.', 'Narración en portugués, con subtítulos en español. Muestra Pix, el pago instantáneo de Brasil. Las pantallas son ilustrativas.'],
+  'Narração em português, com legendas. As telas são ilustrativas.': ['Narrated in English, with subtitles. Screens are illustrative.', 'Narración en español, con subtítulos. Las pantallas son ilustrativas.'],
   'O vídeo não carregou. Recarregue a página e tente de novo.': ['The video did not load. Reload the page and try again.', 'El video no cargó. Recarga la página e inténtalo de nuevo.'],
 
   // Quem faz
@@ -134,16 +134,16 @@ const TRADUCOES = {
 
 // Legendas do vídeo: início, fim, português, inglês, espanhol
 const LEGENDAS = [
-  [0.6, 5.9, 'Depois do casamento, vem a parte demorada: fazer o cliente escolher as fotos.', 'After the wedding comes the slow part: getting the client to choose the photos.', 'Después de la boda viene la parte lenta: que el cliente elija las fotos.'],
+  [0.6, 5.9, 'Depois do casamento, vem a parte demorada: fazer o cliente escolher as fotos.', 'After the wedding comes the slow part: getting your client to choose the photos.', 'Después de la boda viene la parte lenta: que el cliente elija las fotos.'],
   [6.3, 10.1, 'Com a Foco50, tudo acontece em uma galeria só.', 'With Foco50, it all happens in a single gallery.', 'Con Foco50, todo ocurre en una sola galería.'],
   [10.4, 13.2, 'Você cria o projeto e envia as fotos.', 'You create the project and upload the photos.', 'Creas el proyecto y subes las fotos.'],
-  [13.4, 18.2, 'Define quantas entram no pacote e quanto custa cada foto a mais.', 'Set how many are included and what each extra photo costs.', 'Defines cuántas incluye el paquete y cuánto cuesta cada foto extra.'],
-  [18.4, 21.4, 'Depois, é só mandar o link pelo WhatsApp.', 'Then just send the link on WhatsApp.', 'Después, solo envías el enlace por WhatsApp.'],
-  [21.6, 26.9, 'O cliente abre no celular, sem criar senha e sem baixar aplicativo.', 'The client opens it on their phone, with no password and no app to install.', 'El cliente la abre en el móvil, sin contraseña y sin descargar nada.'],
-  [27.1, 29.6, 'E toca nas fotos preferidas.', 'And taps their favorite photos.', 'Y toca sus fotos favoritas.'],
+  [13.4, 18.2, 'Define quantas entram no pacote e quanto custa cada foto a mais.', 'Set how many are included, and what each extra photo costs.', 'Defines cuántas incluye el paquete y cuánto cuesta cada foto extra.'],
+  [18.4, 21.4, 'Depois, é só mandar o link pelo WhatsApp.', 'Then just send the link to your client.', 'Después, solo envías el enlace por WhatsApp.'],
+  [21.6, 26.9, 'O cliente abre no celular, sem criar senha e sem baixar aplicativo.', 'They open it on their phone, with no password and no app to install.', 'El cliente la abre en el móvil, sin contraseña y sin descargar nada.'],
+  [27.1, 29.6, 'E toca nas fotos preferidas.', 'And tap their favorite photos.', 'Y toca sus fotos favoritas.'],
   [29.8, 33.9, 'Passou do pacote? A conta das extras aparece na hora.', 'Over the package? The cost of the extras shows right away.', '¿Pasó del paquete? La cuenta de las extras aparece al momento.'],
-  [34.1, 37.5, 'Ele paga no Pix, e as fotos são liberadas.', 'They pay with Pix, and the photos unlock.', 'Paga con Pix y las fotos se liberan.'],
+  [34.1, 37.5, 'Ele paga no Pix, e as fotos são liberadas.', 'They pay by card, and the photos unlock.', 'Paga con tarjeta, y las fotos se liberan.'],
   [37.6, 40.6, 'Para você, a escolha chega pronta.', 'For you, the selection arrives ready.', 'A ti te llega la selección lista.'],
-  [40.8, 45.2, 'Copie a lista, filtre no Lightroom e comece a tratar.', 'Copy the list, filter in Lightroom and start editing.', 'Copia la lista, filtra en Lightroom y empieza a editar.'],
+  [40.8, 45.2, 'Copie a lista, filtre no Lightroom e comece a tratar.', 'Copy the list, filter in Lightroom, and start editing.', 'Copia la lista, filtra en Lightroom y empieza a editar.'],
   [45.7, 51.8, 'Foco50. Seu cliente escolhe. Você vende mais fotos.', 'Foco50. Your client picks. You sell more photos.', 'Foco50. Tu cliente elige. Tú vendes más fotos.']
 ];

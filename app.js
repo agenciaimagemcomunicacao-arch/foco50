@@ -59,6 +59,8 @@ $('anel').addEventListener('input', focar);
 // Vinheta de abertura: começa sem som, porque o navegador só libera som depois de um toque
 const vinheta = $('vinheta'), cena = $('vinheta-video'), raiz = document.documentElement;
 let volta;
+// Cada idioma tem os seus vídeos; o português não leva sufixo
+const versao = () => idioma === 'pt' ? '' : `-${idioma}`;
 const fechar = () => {
   if (!raiz.classList.contains('abrindo') || vinheta.classList.contains('saindo')) return;
   vinheta.classList.add('saindo'); cena.pause();
@@ -77,7 +79,7 @@ const convidar = () => {
 const abrir = comSom => {
   raiz.classList.add('abrindo');
   const arquivo = `video/abertura${matchMedia('(orientation: portrait)').matches ? '-vertical' : ''}`;
-  cena.poster = `${arquivo}.jpg`; cena.src = `${arquivo}.mp4`;
+  cena.poster = `${arquivo}.jpg`; cena.src = `${arquivo}${versao()}.mp4`;
   if (comSom) tocarVinheta(true);
   else if (matchMedia('(prefers-reduced-motion: reduce)').matches) convidar();
   else if (document.hidden) document.addEventListener('visibilitychange', () => tocarVinheta(false), { once: true });
@@ -98,24 +100,28 @@ abrir(false);
 
 // Vídeo: vertical no celular, horizontal nas telas maiores
 const filme = $('filme'), larga = matchMedia('(min-width: 700px)');
-const FAIXAS = ['pt', 'en', 'es'].map((l, i) => {
-  const faixa = filme.addTextTrack('subtitles', ['Português', 'English', 'Español'][i], l);
-  LEGENDAS.forEach(c => faixa.addCue(new VTTCue(c[0], c[1], c[2 + i])));
-  return faixa;
-});
 const formato = () => {
-  if (!$('tocar').hidden) { filme.poster = `video/capa${larga.matches ? '' : '-vertical'}.jpg`; filme.src = `video/apresentacao${larga.matches ? '' : '-vertical'}.mp4`; }
+  if ($('tocar').hidden) return;
+  const forma = `${larga.matches ? '' : '-vertical'}${versao()}`;
+  filme.poster = `video/capa${forma}.jpg`; filme.src = `video/apresentacao${forma}.mp4`;
 };
 larga.addEventListener('change', formato);
-formato();
-// Em português a narração basta; nos outros idiomas a legenda já vem ligada
-const legendar = () => FAIXAS.forEach(f => { f.mode = idioma !== 'pt' && f.language === idioma ? 'showing' : 'disabled'; });
+// Uma faixa só, com o texto do idioma da página: com três, o iPhone escolhia a do idioma do aparelho
+const faixa = filme.addTextTrack('subtitles', 'CC');
+const legendar = () => {
+  const modo = faixa.mode;
+  faixa.mode = 'hidden'; // desligada, a faixa não deixa trocar os textos
+  [...faixa.cues].forEach(c => faixa.removeCue(c));
+  LEGENDAS.forEach(c => faixa.addCue(new VTTCue(c[0], c[1], c[2 + ['pt', 'en', 'es'].indexOf(idioma)])));
+  faixa.mode = modo;
+};
+const pararFilme = () => { filme.pause(); $('tocar').hidden = false; filme.controls = false; formato(); };
 const falhou = () => { $('filme-nota').textContent = t('O vídeo não carregou. Recarregue a página e tente de novo.'); };
 $('tocar').addEventListener('click', () => {
   $('tocar').hidden = true; filme.controls = true; filme.focus();
   filme.play().catch(falhou);
 });
-filme.addEventListener('ended', () => { $('tocar').hidden = false; filme.controls = false; formato(); });
+filme.addEventListener('ended', pararFilme);
 
 // Calculadora
 const calcular = () => {
@@ -162,7 +168,7 @@ const aplicarIdioma = () => {
   $('idioma').value = idioma;
   $('c-preco').value = CONFIG[idioma].extra;
   $('aviso').textContent = '';
-  traduzirPagina(); focar(); contar(); calcular(); mostrarPlanos(); legendar();
+  traduzirPagina(); focar(); contar(); calcular(); mostrarPlanos(); legendar(); pararFilme();
 };
 $('idioma').addEventListener('change', e => { idioma = e.target.value; guardar(idioma); aplicarIdioma(); });
 aplicarIdioma();
