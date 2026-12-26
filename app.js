@@ -1,0 +1,169 @@
+{
+const $ = id => document.getElementById(id);
+
+// Idioma: o do link (?lang=en), o último escolhido ou o do navegador
+const CONFIG = {
+  pt: { html: 'pt-BR', formato: 'pt-BR', moeda: 'BRL', extra: 25, planos: [0, 39, 69, 119] },
+  en: { html: 'en', formato: 'en-US', moeda: 'USD', extra: 10, planos: [0, 9, 17, 29] },
+  es: { html: 'es', formato: 'es-US', moeda: 'USD', extra: 10, planos: [0, 9, 17, 29] }
+};
+const guardado = () => { try { return localStorage.getItem('idioma'); } catch { return null; } };
+const guardar = v => { try { localStorage.setItem('idioma', v); } catch { /* sem armazenamento, vale só nesta visita */ } };
+const navegador = () => { const n = (navigator.language || 'pt').slice(0, 2); return CONFIG[n] ? n : 'en'; };
+let idioma = [new URLSearchParams(location.search).get('lang'), guardado()].find(v => CONFIG[v]) || navegador();
+const t = pt => idioma === 'pt' ? pt : (TRADUCOES[pt] || [])[idioma === 'en' ? 0 : 1] || pt;
+
+// Guarda o texto original de cada trecho da página para poder trocar de idioma
+const TEXTOS = [], andar = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (andar.nextNode()) {
+  const no = andar.currentNode, pt = no.nodeValue.trim();
+  if (pt && !no.parentElement.closest('script, #idioma')) TEXTOS.push([v => { no.nodeValue = v; }, pt, no.nodeValue]);
+}
+document.querySelectorAll('[alt], [aria-label], meta[name=description]').forEach(el => ['alt', 'aria-label', 'content'].forEach(k => {
+  const pt = el.getAttribute(k);
+  if (pt) TEXTOS.push([v => el.setAttribute(k, v), pt, pt]);
+}));
+const traduzirPagina = () => TEXTOS.forEach(([por, pt, original]) => por(original.replace(pt, () => t(pt))));
+
+const dinheiro = v => v.toLocaleString(CONFIG[idioma].formato, { style: 'currency', currency: CONFIG[idioma].moeda, maximumFractionDigits: v % 1 ? 2 : 0, minimumFractionDigits: v % 1 ? 2 : 0 });
+const conta = (n, um, varios) => n + ' ' + t(n === 1 ? um : varios);
+
+// Galeria de demonstração na abertura
+const NO_PACOTE = 3;
+const FOTOS = [['36', 'Casal caminhando na areia', 1], ['02', 'Noivos abraçados', 0], ['43', 'Noiva de costas para o mar', 1], ['03', 'Noivos comemorando', 1], ['37', 'Noivos nas pedras', 0], ['00', 'Casal olhando o mar', 0]];
+$('demo-fotos').innerHTML = FOTOS.map(f => `<button type="button" class="foto" aria-pressed="${!!f[2]}" aria-label="${f[1]}"><img src="img/${f[0]}.jpg" alt=""><i></i></button>`).join('');
+const contar = () => {
+  const n = document.querySelectorAll('#demo-fotos [aria-pressed=true]').length, extras = Math.max(0, n - NO_PACOTE);
+  document.querySelectorAll('#demo-fotos button').forEach((b, i) => b.setAttribute('aria-label', t(FOTOS[i][1])));
+  $('demo-qtd').textContent = conta(n, 'escolhida', 'escolhidas');
+  $('demo-det').textContent = extras ? `${NO_PACOTE} ${t('no pacote')}, ${conta(extras, 'extra', 'extras')}` : `${NO_PACOTE} ${t('fotos no pacote')}`;
+  $('demo-valor').textContent = dinheiro(extras * CONFIG[idioma].extra);
+};
+$('demo-fotos').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  contar();
+});
+
+// Foco manual: girar o anel deixa a foto nítida e fecha o quadro no casal
+const focar = () => {
+  const falta = 1 - $('anel').value / 100, pronto = falta < .04;
+  $('foco').style.setProperty('--falta', pronto ? 0 : falta);
+  $('foco').classList.toggle('pronto', pronto);
+  const texto = t(pronto ? 'Em foco. É esta.' : 'Gire o anel até a foto entrar em foco');
+  if ($('foco-texto').textContent !== texto) $('foco-texto').textContent = texto;
+};
+$('anel').addEventListener('input', focar);
+
+// Vinheta de abertura: começa sem som, porque o navegador só libera som depois de um toque
+const vinheta = $('vinheta'), cena = $('vinheta-video'), raiz = document.documentElement;
+let volta;
+const fechar = () => {
+  if (!raiz.classList.contains('abrindo') || vinheta.classList.contains('saindo')) return;
+  vinheta.classList.add('saindo'); cena.pause();
+  setTimeout(() => { raiz.classList.remove('abrindo'); vinheta.classList.remove('saindo'); if (volta) volta.focus(); }, 450);
+};
+const tocarVinheta = comSom => {
+  cena.muted = !comSom; $('vinheta-som').hidden = comSom; $('vinheta-tocar').hidden = true;
+  $('vinheta-pular').focus({ preventScroll: true });
+  cena.play().catch(convidar);
+};
+// Se o navegador não deixar tocar sozinho, a cena fica parada com um botão para assistir
+const convidar = () => {
+  if (vinheta.classList.contains('saindo')) return;
+  $('vinheta-som').hidden = true; $('vinheta-tocar').hidden = false;
+};
+const abrir = comSom => {
+  raiz.classList.add('abrindo');
+  const arquivo = `video/abertura${matchMedia('(orientation: portrait)').matches ? '-vertical' : ''}`;
+  cena.poster = `${arquivo}.jpg`; cena.src = `${arquivo}.mp4`;
+  if (comSom) tocarVinheta(true);
+  else if (matchMedia('(prefers-reduced-motion: reduce)').matches) convidar();
+  else if (document.hidden) document.addEventListener('visibilitychange', () => tocarVinheta(false), { once: true });
+  else tocarVinheta(false);
+};
+cena.addEventListener('ended', fechar);
+cena.addEventListener('error', fechar);
+$('vinheta-pular').addEventListener('click', fechar);
+$('vinheta-tocar').addEventListener('click', () => tocarVinheta(true));
+$('vinheta-som').addEventListener('click', () => { cena.currentTime = 0; cena.muted = false; $('vinheta-som').hidden = true; $('vinheta-pular').focus(); });
+$('rever').addEventListener('click', () => { volta = $('rever'); abrir(true); });
+vinheta.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fechar();
+  // o foco fica dentro da abertura enquanto ela toca
+  if (e.key === 'Tab') { e.preventDefault(); const outro = [$('vinheta-tocar'), $('vinheta-som')].find(b => !b.hidden); (document.activeElement === $('vinheta-pular') && outro || $('vinheta-pular')).focus(); }
+});
+abrir(false);
+
+// Vídeo: vertical no celular, horizontal nas telas maiores
+const filme = $('filme'), larga = matchMedia('(min-width: 700px)');
+const FAIXAS = ['pt', 'en', 'es'].map((l, i) => {
+  const faixa = filme.addTextTrack('subtitles', ['Português', 'English', 'Español'][i], l);
+  LEGENDAS.forEach(c => faixa.addCue(new VTTCue(c[0], c[1], c[2 + i])));
+  return faixa;
+});
+const formato = () => {
+  if (!$('tocar').hidden) { filme.poster = `video/capa${larga.matches ? '' : '-vertical'}.jpg`; filme.src = `video/apresentacao${larga.matches ? '' : '-vertical'}.mp4`; }
+};
+larga.addEventListener('change', formato);
+formato();
+// Em português a narração basta; nos outros idiomas a legenda já vem ligada
+const legendar = () => FAIXAS.forEach(f => { f.mode = idioma !== 'pt' && f.language === idioma ? 'showing' : 'disabled'; });
+const falhou = () => { $('filme-nota').textContent = t('O vídeo não carregou. Recarregue a página e tente de novo.'); };
+$('tocar').addEventListener('click', () => {
+  $('tocar').hidden = true; filme.controls = true; filme.focus();
+  filme.play().catch(falhou);
+});
+filme.addEventListener('ended', () => { $('tocar').hidden = false; filme.controls = false; formato(); });
+
+// Calculadora
+const calcular = () => {
+  const v = ['proj', 'ext', 'preco'].map(k => {
+    const c = $('c-' + k);
+    c.style.setProperty('--p', (c.value - c.min) / (c.max - c.min) * 100 + '%');
+    return +c.value;
+  });
+  $('o-proj').textContent = v[0]; $('o-ext').textContent = v[1]; $('o-preco').textContent = dinheiro(v[2]);
+  const mes = v[0] * v[1] * v[2];
+  $('c-total').textContent = dinheiro(mes);
+  $('c-ano').textContent = `${t('Em um ano,')} ${dinheiro(mes * 12)}.`;
+};
+$('calc').addEventListener('input', calcular);
+$('calc').addEventListener('submit', e => e.preventDefault());
+
+// Lista de escolhidas
+$('lista').innerHTML = [['23', 1], ['49', 0], ['17', 1], ['50', 1], ['40', 0], ['44', 1]].map((f, i) => `<figure><div class="foto ${f[1] ? 'sim' : 'nao'}"><img src="img/${f[0]}.jpg" alt="" loading="lazy"><i></i></div>IMG_0${401 + i * 11}</figure>`).join('');
+
+// Planos (valores de exemplo)
+const PLANOS = [['Grátis', '2 GB', '3 projetos ativos', 'Extras no Pix'], ['Solo', '50 GB', 'Projetos sem limite', 'Pix e cartão'], ['Estúdio', '200 GB', 'Projetos sem limite', 'Pix, cartão e 3 pessoas'], ['Volume', '500 GB', 'Projetos sem limite', 'Pix, cartão e 10 pessoas']];
+let anual = false;
+const mostrarPlanos = () => {
+  $('mensal').setAttribute('aria-pressed', !anual); $('anual').setAttribute('aria-pressed', anual);
+  $('planos-lista').innerHTML = PLANOS.map(([nome, espaco, projetos, pagamento], i) => {
+    const mes = CONFIG[idioma].planos[i], nota = !mes ? 'Sem cartão de crédito' : anual ? 'Cobrado uma vez por ano' : 'Cobrado todo mês';
+    return `<div class="plano"><h3>${t(nome)}</h3><p class="preco">${dinheiro(anual ? Math.round(mes * .8) : mes)}${mes ? ` <small>${t('por mês')}</small>` : ''}</p><p class="nota">${t(nota)}</p><p><strong>${espaco}</strong> ${t('de espaço')}<br>${t(projetos)}<br>${t(pagamento)}</p><a href="#criar-conta">${t('Escolher')} ${t(nome)}</a></div>`;
+  }).join('');
+};
+$('mensal').addEventListener('click', () => { anual = false; mostrarPlanos(); });
+$('anual').addEventListener('click', () => { anual = true; mostrarPlanos(); });
+
+// Cadastro: ainda não envia nada
+$('cadastro').addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = $('estudio').value.trim() && /.+@.+\..+/.test($('email').value);
+  $('aviso').className = ok ? '' : 'erro';
+  $('aviso').textContent = t(ok ? 'Tudo certo com os dados. Esta é uma versão de teste, então nada foi enviado.' : 'Preencha o nome do estúdio e um e-mail válido.');
+});
+
+// Aplica o idioma na página toda
+const aplicarIdioma = () => {
+  document.documentElement.lang = CONFIG[idioma].html;
+  $('idioma').value = idioma;
+  $('c-preco').value = CONFIG[idioma].extra;
+  $('aviso').textContent = '';
+  traduzirPagina(); focar(); contar(); calcular(); mostrarPlanos(); legendar();
+};
+$('idioma').addEventListener('change', e => { idioma = e.target.value; guardar(idioma); aplicarIdioma(); });
+aplicarIdioma();
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Foco50</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Foco50">
+<meta property="og:description" content="Seu cliente escolhe as fotos no celular e paga as extras no Pix.">
+<meta property="og:url" content="https://agenciaimagemcomunicacao-arch.github.io/foco50/">
+<meta property="og:image" content="https://agenciaimagemcomunicacao-arch.github.io/foco50/compartilhar.jpg">
+<meta name="description" content="Seu cliente escolhe as fotos no celular e paga as extras no Pix.">
+<meta name="theme-color" content="#8FD3FF">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('abrindo') // a vinheta abre o site em toda visita
+</script>
+</head>
+<body>
+<div class="vinheta" id="vinheta" role="dialog" aria-label="Abertura da Foco50">
+  <video id="vinheta-video" muted playsinline preload="none"></video>
+  <div><button type="button" id="vinheta-tocar" hidden>Assistir à vinheta</button><button type="button" id="vinheta-som">Ligar o som</button><button type="button" id="vinheta-pular">Entrar no site</button></div>
+</div>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <a href="#topo" class="logo"><img src="marca/logo-ceu.svg" alt="Foco50" width="158" height="28"></a>
+  <nav aria-label="Principal">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#calculadora">Calculadora</a>
+    <a href="#planos">Planos</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <select id="idioma" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+  <a class="botao pequeno" href="#criar-conta">Criar conta</a>
+</header>
+
+<main id="conteudo">
+  <section class="abertura">
+    <div class="fala">
+      <h1>Seu cliente escolhe. Você vende mais fotos.</h1>
+      <p>Mande a galeria pelo WhatsApp. Ele marca as preferidas no celular e paga as extras no Pix.</p>
+      <div class="acoes"><a class="botao" href="#criar-conta">Criar conta grátis</a><a class="ver-video" href="#video">Assistir ao vídeo</a></div>
+    </div>
+    <div class="foco" id="foco">
+      <div class="visor" role="img" aria-label="Casal abraçado ao pôr do sol, enquadrado pelo foco da câmera"><img src="img/02.jpg" alt=""><svg viewBox="0 0 560 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="canto-f"><path transform="translate(92 34) scale(1.7)" d="M0 0H64V24H24V38H54V62H24V100H0Z"/></g><g class="canto-j"><path transform="translate(330 306) scale(1.7)" d="M100 36V100H36V76H76V36Z"/></g></svg></div>
+      <label for="anel" id="foco-texto" aria-live="polite">Gire o anel até a foto entrar em foco</label>
+      <input type="range" id="anel" min="0" max="100" value="0">
+    </div>
+  </section>
+
+  <section class="filme" id="video">
+    <div class="largura">
+      <h2>Veja como funciona em 56 segundos.</h2>
+      <p>Do envio das fotos ao Pix recebido, com a escolha pronta para o Lightroom.</p>
+      <div class="tela">
+        <svg class="tela-f" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H64V24H24V38H54V62H24V100H0Z"/></svg><svg class="tela-j" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 36V100H36V76H76V36Z"/></svg>
+        <video id="filme" preload="none" playsinline aria-label="Vídeo de apresentação da Foco50"></video>
+        <button type="button" class="botao" id="tocar"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="#8FD3FF"/></svg><span>Assistir com som</span></button>
+      </div>
+      <p class="filme-nota" id="filme-nota" role="status">Narração em português, com legendas. As telas são ilustrativas.</p>
+    </div>
+  </section>
+
+  <section class="prova">
+    <div class="largura">
+      <div class="prova-fala">
+        <h2>Toque nas que ficam.</h2>
+        <p>É assim que o seu cliente escolhe. A conta das extras aparece na hora.</p>
+        <div class="demo-pe" aria-live="polite"><strong class="valor" id="demo-valor"></strong><span><strong id="demo-qtd"></strong><small id="demo-det"></small></span></div>
+      </div>
+      <div class="demo-fotos" id="demo-fotos"></div>
+    </div>
+  </section>
+
+  <section class="passos largura" id="como-funciona">
+    <h2>Do clique à venda, em três passos</h2>
+    <ol>
+      <li><div><img src="img/43.jpg" alt="Noiva de costas para o mar" loading="lazy"></div><h3>Envie as fotos</h3><p>Defina quantas entram no pacote e quanto custa cada foto a mais.</p></li>
+      <li><div><img src="img/30.jpg" alt="Mãos segurando um celular em um casamento" loading="lazy"></div><h3>O cliente escolhe no celular</h3><p>Ele abre o link e marca as preferidas. Não precisa criar senha nem baixar aplicativo.</p></li>
+      <li><div><img src="img/51.jpg" alt="Convidados dançando na festa" loading="lazy"></div><h3>O Pix cai, a foto é liberada</h3><p>As extras são pagas na galeria. Você recebe a lista pronta para filtrar no Lightroom.</p></li>
+    </ol>
+  </section>
+
+  <section class="calc" id="calculadora">
+    <div class="largura">
+      <div class="calc-fala">
+        <h2>Quanto valem as fotos que ficam de fora?</h2>
+        <p>Mude os números para a realidade do seu estúdio.</p>
+        <p class="total" aria-live="polite"><strong id="c-total"></strong><span>por mês em fotos extras</span></p>
+        <p class="ano" id="c-ano"></p>
+      </div>
+      <form class="calc-campos" id="calc">
+        <label for="c-proj"><span>Trabalhos por mês</span><output id="o-proj"></output></label>
+        <input type="range" id="c-proj" min="1" max="30" value="4">
+        <label for="c-ext"><span>Extras por cliente</span><output id="o-ext"></output></label>
+        <input type="range" id="c-ext" min="1" max="40" value="6">
+        <label for="c-preco"><span>Preço de cada extra</span><output id="o-preco"></output></label>
+        <input type="range" id="c-preco" min="5" max="80" step="5" value="25">
+        <p>É uma simulação: multiplica os três números. Não é promessa de resultado.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="recursos largura">
+    <h2>A foto aparece.<br>O trabalho some.</h2>
+    <div class="recurso">
+      <div class="quadro celular"><img src="img/36.jpg" alt="Capa da galeria no celular" loading="lazy"><div><b>Marina<br>e Téo</b><p>Escolha 5, que já estão no pacote.</p><span class="falso">Ver as fotos</span></div></div>
+      <div><h3>Uma galeria com cara de presente</h3><p>Capa em tela cheia, fotos sem corte e o nome do casal. A marca do seu estúdio assina a entrega.</p><p>Se quiser, aplique marca d’água até o pagamento.</p></div>
+    </div>
+    <div class="recurso inverso">
+      <div class="quadro conta"><p><span>5 fotos incluídas</span><span>No pacote</span></p><p><span>3 fotos extras</span><span>R$ 75,00</span></p><p><span>Desconto de 10%</span><span>− R$ 7,50</span></p><p class="soma"><b>Total a pagar</b><b>R$ 67,50</b></p><span class="falso azul">Enviar e pagar no Pix</span></div>
+      <div><h3>O cliente vê o valor antes de decidir</h3><p>Cada toque atualiza a conta. O desconto por quantidade aparece na hora e incentiva a levar mais uma.</p><p>Você escolhe o preço e a regra de cada projeto.</p></div>
+    </div>
+    <div class="recurso">
+      <div class="quadro lista" id="lista"></div>
+      <div><h3>A escolha chega pronta para tratar</h3><p>Veja quais fotos foram escolhidas e o recado do cliente em cada uma.</p><p>Copie a lista de nomes, cole na busca do Lightroom e comece o tratamento.</p></div>
+    </div>
+  </section>
+
+  <section class="planos" id="planos">
+    <div class="largura">
+      <div class="planos-topo">
+        <div><h2>Planos</h2><p>Sem comissão nossa sobre as suas vendas. Preços de exemplo, ainda em definição.</p></div>
+        <div class="troca" role="group" aria-label="Forma de cobrança"><button type="button" id="mensal" aria-pressed="true">Mensal</button><button type="button" id="anual" aria-pressed="false">Anual, 20% menos</button></div>
+      </div>
+      <div class="planos-lista" id="planos-lista"></div>
+    </div>
+  </section>
+
+  <section class="quem" id="quem-faz">
+    <div class="largura">
+      <div class="quem-fala">
+        <h2>Feita por quem vive de imagem.</h2>
+        <p>A Foco50 nasceu dentro da Imagem Comunicação, agência brasileira de posicionamento e marketing estratégico. Todo dia a gente constrói marcas, dirige vídeos e vê de perto como uma boa foto muda a decisão de quem compra.</p>
+        <p>Levamos esse olhar para a sua entrega: a galeria carrega a marca do seu estúdio, valoriza o seu trabalho e conduz o cliente até a escolha.</p>
+        <img src="marca/imagem-comunicacao-branco.png" alt="Imagem Comunicação: branding, estratégia, comunicação" width="168" height="83" loading="lazy">
+      </div>
+      <div class="quem-lado">
+        <h3>O que a Imagem trouxe para a Foco50</h3>
+        <dl>
+          <div><dt>Marca reduz objeção</dt><dd>Quando a entrega tem a cara do seu estúdio, o cliente chega ao preço das extras já confiando.</dd></div>
+          <div><dt>Constância supera picos</dt><dd>Toda galeria sai com o mesmo cuidado. É assim que a sua reputação cresce, trabalho após trabalho.</dd></div>
+          <div><dt>Cada tela tem um propósito</dt><dd>Nada está ali por enfeite. Tudo leva o cliente da primeira foto à escolha.</dd></div>
+        </dl>
+        <ul>
+          <li><b>Carlos Brandão</b><span>Direção e criação</span></li>
+          <li><b>Sâmara Hayumi</b><span>Posicionamento e identidade visual</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="duvidas largura" id="duvidas">
+    <h2>Dúvidas</h2>
+    <div>
+      <details open><summary>O cliente precisa criar conta?</summary><p>Não. Ele abre o link que você mandou e começa a escolher. A escolha fica salva se ele sair e voltar depois.</p></details>
+      <details><summary>Quando as fotos são liberadas?</summary><p>Você decide em cada projeto: assim que o pagamento cair ou só depois que terminar o tratamento.</p></details>
+      <details><summary>Vocês ficam com parte da venda?</summary><p>Não cobramos comissão sobre as extras. O serviço de pagamento pode ter a tarifa dele, que você vê antes de ativar.</p></details>
+      <details><summary>Serve para ensaio, família e formatura?</summary><p>Sim. A galeria funciona para qualquer trabalho em que o cliente precise escolher fotos.</p></details>
+      <details><summary>Quem faz a Foco50?</summary><p>A Imagem Comunicação, agência de branding, estratégia e comunicação.</p></details>
+      <details><summary>Posso cancelar quando quiser?</summary><p>Sim, direto no painel, sem falar com ninguém. O acesso continua até o fim do período pago.</p></details>
+    </div>
+  </section>
+
+  <section class="final" id="criar-conta">
+    <div class="largura">
+      <div><h2>A próxima galeria já pode vender.</h2><div class="meia"><img src="img/36.jpg" alt="" loading="lazy"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path transform="translate(150 24) scale(1.15)" d="M0 0H64V24H24V38H54V62H24V100H0Z"/><path transform="translate(335 200) scale(1.15)" d="M100 36V100H36V76H76V36Z"/></svg></div></div>
+      <form id="cadastro" novalidate>
+        <label for="estudio">Nome do estúdio</label><input id="estudio" name="estudio" autocomplete="organization">
+        <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email">
+        <p id="aviso" role="status"></p>
+        <button class="botao">Criar conta grátis</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape"><div class="largura">
+  <img src="marca/logo-escuro.svg" alt="Foco50" width="181" height="32">
+  <nav aria-label="Rodapé"><a href="#como-funciona">Como funciona</a><a href="#calculadora">Calculadora</a><a href="#planos">Planos</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a><button type="button" id="rever">Rever a abertura</button></nav>
+  <p class="nota-teste">Versão de teste. O cadastro ainda não está ligado, e galerias, clientes e preços são exemplos. Fotos: Unsplash.</p>
+  <p class="casa"><span>Um produto da</span><img src="marca/imagem-comunicacao-branco.png" alt="Imagem Comunicação" width="116" height="57"></p>
+</div></footer>
+<script src="idiomas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
