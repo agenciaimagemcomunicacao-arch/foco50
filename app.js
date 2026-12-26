@@ -104,30 +104,35 @@ vinheta.addEventListener('keydown', e => {
 });
 abrir(false);
 
-// Vídeo: vertical no celular, horizontal nas telas maiores
-const filme = $('filme'), larga = matchMedia('(min-width: 700px)');
-const formato = () => {
-  if ($('tocar').hidden) return;
-  const forma = `${larga.matches ? '' : '-vertical'}${versao()}`;
-  filme.poster = `video/capa${forma}.jpg`; filme.src = `video/apresentacao${forma}.mp4`;
-};
-larga.addEventListener('change', formato);
-// Uma faixa só, com o texto do idioma da página: com três, o iPhone escolhia a do idioma do aparelho
-const faixa = filme.addTextTrack('subtitles', 'CC');
-const legendar = () => {
-  const modo = faixa.mode;
-  faixa.mode = 'hidden'; // desligada, a faixa não deixa trocar os textos
-  [...faixa.cues].forEach(c => faixa.removeCue(c));
-  LEGENDAS.forEach(c => faixa.addCue(new VTTCue(c[0], c[1], c[2 + ['pt', 'en', 'es'].indexOf(idioma)])));
-  faixa.mode = modo;
-};
-const pararFilme = () => { filme.pause(); $('tocar').hidden = false; filme.controls = false; formato(); };
-const falhou = () => { $('filme-nota').textContent = t('O vídeo não carregou. Recarregue a página e tente de novo.'); };
-$('tocar').addEventListener('click', () => {
-  $('tocar').hidden = true; filme.controls = true; filme.focus();
-  filme.play().catch(falhou);
+// Vídeos: vertical no celular, horizontal nas telas maiores
+const larga = matchMedia('(min-width: 700px)');
+const FILMES = [...document.querySelectorAll('.tela')].map(tela => {
+  const nome = tela.dataset.video, filme = tela.querySelector('video'), tocar = tela.querySelector('.tocar');
+  // Uma faixa só, com o texto do idioma da página: com três, o iPhone escolhia a do idioma do aparelho
+  const faixa = filme.addTextTrack('subtitles', 'CC');
+  const formato = () => {
+    if (tocar.hidden) return;
+    const arquivo = `video/${nome}${larga.matches ? '' : '-vertical'}${versao()}`;
+    filme.poster = `${arquivo}.jpg`; filme.src = `${arquivo}.mp4`;
+  };
+  const legendar = () => {
+    const modo = faixa.mode;
+    faixa.mode = 'hidden'; // desligada, a faixa não deixa trocar os textos
+    [...faixa.cues].forEach(c => faixa.removeCue(c));
+    LEGENDAS[nome].forEach(c => faixa.addCue(new VTTCue(c[0], c[1], c[2 + ['pt', 'en', 'es'].indexOf(idioma)])));
+    faixa.mode = modo;
+  };
+  const parar = () => { filme.pause(); tocar.hidden = false; filme.controls = false; formato(); };
+  tocar.addEventListener('click', () => {
+    tocar.hidden = true; filme.controls = true; filme.focus();
+    filme.play().catch(() => { tela.nextElementSibling.textContent = t('O vídeo não carregou. Recarregue a página e tente de novo.'); });
+  });
+  // um vídeo de cada vez, para as narrações não se misturarem
+  filme.addEventListener('play', () => FILMES.forEach(f => { if (f.filme !== filme) f.filme.pause(); }));
+  filme.addEventListener('ended', parar);
+  larga.addEventListener('change', formato);
+  return { filme, legendar, parar };
 });
-filme.addEventListener('ended', pararFilme);
 
 // Calculadora
 const calcular = () => {
@@ -216,7 +221,7 @@ const aplicarIdioma = () => {
   $('idioma').value = idioma;
   $('c-preco').value = CONFIG[idioma].extra;
   $('aviso').textContent = '';
-  traduzirPagina(); focar(); contar(); vestirEntrega(); calcular(); mostrarPlanos(); legendar(); pararFilme();
+  traduzirPagina(); focar(); contar(); vestirEntrega(); calcular(); mostrarPlanos(); FILMES.forEach(f => { f.legendar(); f.parar(); });
 };
 $('idioma').addEventListener('change', e => { idioma = e.target.value; guardar(idioma); aplicarIdioma(); });
 aplicarIdioma();

@@ -1,6 +1,11 @@
 // Textos em português: [inglês, espanhol]. O português fica no index.html e no app.js.
 // Fora do Brasil o pagamento é por cartão, porque o Pix só existe aqui.
 const TRADUCOES = {
+  'Os dois escolhem. Você vende mais.': ['They both choose. You sell more.', 'Los dos eligen. Tú vendes más.'],
+  'Cada um marca as favoritas no próprio celular. Quando os dois querem a mesma foto, deu match. As que só um marcou voltam para o casal decidir, e algumas viram extras.': ['Each one picks favorites on their own phone. When both want the same photo, it’s a match. The ones only one of them picked go back to the couple, and some become extras.', 'Cada uno marca sus favoritas en su propio móvil. Cuando los dos quieren la misma foto, hay match. Las que solo marcó uno vuelven a la pareja, y algunas se convierten en extras.'],
+  'Do envelope à lembrança de um ano, em 38 segundos': ['From the envelope to the one-year memory, in 38 seconds', 'Del sobre al recuerdo de un año, en 38 segundos'],
+  'Vídeo da escolha em dupla': ['Video about choosing as a couple', 'Video de la elección en pareja'],
+  'Vídeo da entrega personalizada': ['Video about the personalized delivery', 'Video de la entrega personalizada'],
   'Seu cliente escolhe as fotos no celular e paga as extras no Pix.': ['Your client picks photos on their phone and pays for the extras by card.', 'Tu cliente elige las fotos en el móvil y paga las extras con tarjeta.'],
   'Ir para o conteúdo': ['Skip to content', 'Ir al contenido'],
   'Idioma': ['Language', 'Idioma'],
@@ -37,7 +42,7 @@ const TRADUCOES = {
   'A foto aparece.': ['The photo shows.', 'La foto se ve.'],
   'O trabalho some.': ['The busywork goes.', 'El trabajo desaparece.'],
   'Capa da galeria no celular': ['Gallery cover on a phone', 'Portada de la galería en el móvil'],
-  'e Téo': ['& Téo', 'y Téo'],
+  'e Téo': ['& Theo', 'y Teo'],
   'Escolha 5, que já estão no pacote.': ['Pick 5, already included.', 'Elige 5, ya incluidas en el paquete.'],
   'Ver as fotos': ['See the photos', 'Ver las fotos'],
   'Entrega': ['Delivery', 'Entrega'],
@@ -49,7 +54,7 @@ const TRADUCOES = {
   'Vinho': ['Wine', 'Vino'], 'Verde-mata': ['Forest green', 'Verde bosque'], 'Azul-marinho': ['Navy', 'Azul marino'], 'Mostarda': ['Mustard', 'Mostaza'], 'Preto': ['Black', 'Negro'],
   'Clássica': ['Classic', 'Clásica'], 'Delicada': ['Delicate', 'Delicada'], 'Marcante': ['Bold', 'Fuerte'],
   'Envelope': ['Envelope', 'Sobre'], 'Revelar no escuro': ['Darkroom reveal', 'Revelar a oscuras'],
-  'Marina e Téo': ['Marina & Téo', 'Marina y Téo'],
+  'Marina e Téo': ['Marina & Theo', 'Marina y Teo'],
   'Toque no lacre para abrir': ['Tap the seal to open', 'Toca el sello para abrir'],
   'Toque no papel para revelar': ['Tap the paper to develop it', 'Toca el papel para revelar'],
   'Com carinho,': ['With love,', 'Con cariño,'],
@@ -162,18 +167,43 @@ const TRADUCOES = {
   'Quem faz': ['Who makes it', 'Quién la hace']
 };
 
-// Legendas do vídeo: início, fim, português, inglês, espanhol
-const LEGENDAS = [
-  [0.6, 5.9, 'Depois do casamento, vem a parte demorada: fazer o cliente escolher as fotos.', 'After the wedding comes the slow part: getting your client to choose the photos.', 'Después de la boda viene la parte lenta: que el cliente elija las fotos.'],
-  [6.3, 10.1, 'Com a Foco50, tudo acontece em uma galeria só.', 'With Focus50, it all happens in a single gallery.', 'Con Foco50, todo ocurre en una sola galería.'],
-  [10.4, 13.2, 'Você cria o projeto e envia as fotos.', 'You create the project and upload the photos.', 'Creas el proyecto y subes las fotos.'],
-  [13.4, 18.2, 'Define quantas entram no pacote e quanto custa cada foto a mais.', 'Set how many are included, and what each extra photo costs.', 'Defines cuántas incluye el paquete y cuánto cuesta cada foto extra.'],
-  [18.4, 21.4, 'Depois, é só mandar o link pelo WhatsApp.', 'Then just send the link to your client.', 'Después, solo envías el enlace por WhatsApp.'],
-  [21.6, 26.9, 'O cliente abre no celular, sem criar senha e sem baixar aplicativo.', 'They open it on their phone, with no password and no app to install.', 'El cliente la abre en el móvil, sin contraseña y sin descargar nada.'],
-  [27.1, 29.6, 'E toca nas fotos preferidas.', 'And tap their favorite photos.', 'Y toca sus fotos favoritas.'],
-  [29.8, 33.9, 'Passou do pacote? A conta das extras aparece na hora.', 'Over the package? The cost of the extras shows right away.', '¿Pasó del paquete? La cuenta de las extras aparece al momento.'],
-  [34.1, 37.5, 'Ele paga no Pix, e as fotos são liberadas.', 'They pay by card, and the photos unlock.', 'Paga con tarjeta, y las fotos se liberan.'],
-  [37.6, 40.6, 'Para você, a escolha chega pronta.', 'For you, the selection arrives ready.', 'A ti te llega la selección lista.'],
-  [40.8, 45.2, 'Copie a lista, filtre no Lightroom e comece a tratar.', 'Copy the list, filter in Lightroom, and start editing.', 'Copia la lista, filtra en Lightroom y empieza a editar.'],
-  [45.7, 51.8, 'Foco50. Seu cliente escolhe. Você vende mais fotos.', 'Focus50. Your client picks. You sell more photos.', 'Foco50. Tu cliente elige. Tú vendes más fotos.']
-];
+// Legendas de cada vídeo: início, fim, português, inglês, espanhol
+const LEGENDAS = {
+  apresentacao: [
+    [0.6, 5.9, 'Depois do casamento, vem a parte demorada: fazer o cliente escolher as fotos.', 'After the wedding comes the slow part: getting your client to choose the photos.', 'Después de la boda viene la parte lenta: que el cliente elija las fotos.'],
+    [6.3, 10.1, 'Com a Foco50, tudo acontece em uma galeria só.', 'With Focus50, it all happens in a single gallery.', 'Con Foco50, todo ocurre en una sola galería.'],
+    [10.4, 13.2, 'Você cria o projeto e envia as fotos.', 'You create the project and upload the photos.', 'Creas el proyecto y subes las fotos.'],
+    [13.4, 18.2, 'Define quantas entram no pacote e quanto custa cada foto a mais.', 'Set how many are included, and what each extra photo costs.', 'Defines cuántas incluye el paquete y cuánto cuesta cada foto extra.'],
+    [18.4, 21.4, 'Depois, é só mandar o link pelo WhatsApp.', 'Then just send the link to your client.', 'Después, solo envías el enlace por WhatsApp.'],
+    [21.6, 26.9, 'O cliente abre no celular, sem criar senha e sem baixar aplicativo.', 'They open it on their phone, with no password and no app to install.', 'El cliente la abre en el móvil, sin contraseña y sin descargar nada.'],
+    [27.1, 29.6, 'E toca nas fotos preferidas.', 'And tap their favorite photos.', 'Y toca sus fotos favoritas.'],
+    [29.8, 33.9, 'Passou do pacote? A conta das extras aparece na hora.', 'Over the package? The cost of the extras shows right away.', '¿Pasó del paquete? La cuenta de las extras aparece al momento.'],
+    [34.1, 37.5, 'Ele paga no Pix, e as fotos são liberadas.', 'They pay by card, and the photos unlock.', 'Paga con tarjeta, y las fotos se liberan.'],
+    [37.6, 40.6, 'Para você, a escolha chega pronta.', 'For you, the selection arrives ready.', 'A ti te llega la selección lista.'],
+    [40.8, 45.2, 'Copie a lista, filtre no Lightroom e comece a tratar.', 'Copy the list, filter in Lightroom, and start editing.', 'Copia la lista, filtra en Lightroom y empieza a editar.'],
+    [45.7, 51.8, 'Foco50. Seu cliente escolhe. Você vende mais fotos.', 'Focus50. Your client picks. You sell more photos.', 'Foco50. Tu cliente elige. Tú vendes más fotos.']
+  ],
+  dupla: [
+    [0.6, 2.8, 'Quem escolhe as fotos do casamento?', 'Who chooses the wedding photos?', '¿Quién elige las fotos de la boda?'],
+    [3, 4.8, 'Os dois.', 'They both do.', 'Los dos.'],
+    [5.1, 9.4, 'Com a Foco50, cada um escolhe no próprio celular.', 'With Focus50, each one chooses on their own phone.', 'Con Foco50, cada uno elige en su propio móvil.'],
+    [9.7, 13.8, 'A Marina marca as que quer. O Téo também.', 'Marina picks the ones she wants. So does Theo.', 'Marina marca las que quiere. Teo también.'],
+    [14.3, 17.9, 'Quando os dois querem a mesma foto, o quadro se fecha.', 'When they both want the same photo, the frame closes.', 'Cuando los dos quieren la misma foto, el marco se cierra.'],
+    [18.05, 20, 'Deu match!', 'It’s a match!', '¡Hay match!'],
+    [20.6, 24.1, 'As que só um marcou voltam para o casal decidir.', 'The ones only one of them picked go back to the couple.', 'Las que solo marcó uno vuelven a la pareja.'],
+    [24.25, 26.8, 'E algumas viram extras.', 'And some become extras.', 'Y algunas se convierten en extras.'],
+    [27.1, 31.4, 'Você recebe a lista pronta, com o valor das extras.', 'You get the list, ready to use, with the total for the extras.', 'Recibes la lista preparada, con el valor de las extras.'],
+    [31.9, 37.8, 'Foco50. Eles escolhem juntos. Você vende mais fotos.', 'Focus50. They choose together. You sell more photos.', 'Foco50. Eligen juntos. Tú vendes más fotos.']
+  ],
+  entrega: [
+    [0.5, 2.9, 'Você cuidou de cada foto.', 'You cared for every photo.', 'Cuidaste cada foto.'],
+    [3.1, 5.1, 'Vai entregar assim?', 'Will you deliver them like this?', '¿La vas a entregar así?'],
+    [5.3, 9.8, 'Com a Foco50, a entrega tem a cara do seu estúdio.', 'With Focus50, the delivery looks and feels like your studio.', 'Con Foco50, la entrega tiene el estilo de tu estudio.'],
+    [9.95, 13.6, 'Escolha a cor, a letra e o seu lacre.', 'Choose the color, the lettering and your seal.', 'Elige el color, la letra y tu sello.'],
+    [14.05, 16.6, 'O cliente recebe um envelope.', 'Your client receives an envelope.', 'El cliente recibe un sobre.'],
+    [16.8, 19.8, 'Um toque, e a foto aparece.', 'One tap, and the photo appears.', 'Un toque, y aparece la foto.'],
+    [20.5, 25.6, 'Depois vêm o seu recado, o álbum inteiro e um link para a família.', 'Then come your note, the full album and a link for the family.', 'Después vienen tu mensaje, el álbum completo y un enlace para la familia.'],
+    [26, 30.6, 'E, um ano depois, uma mensagem traz tudo de volta.', 'And a year later, a message brings it all back.', 'Y, un año después, un mensaje lo trae todo de vuelta.'],
+    [31.3, 36.8, 'Foco50. O cliente recebe as fotos. E lembra de você.', 'Focus50. Your client gets the photos. And remembers you.', 'Foco50. El cliente recibe las fotos. Y se acuerda de ti.']
+  ]
+};

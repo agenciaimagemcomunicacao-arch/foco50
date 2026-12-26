@@ -48,13 +48,15 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}.ver-video{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:6px;text-decoration-thickness:2px}
 
 .filme{background:var(--nevoa);padding-block:80px}.filme .largura{display:grid;gap:18px}.filme h2{max-width:16ch}.filme p{font-size:20px;max-width:32em}
+.dupla{border-top:1px solid #C5E2F5}.filme.dupla h2{max-width:none}
+.entrega-filme{grid-column:1/-1;display:grid}.entrega .tela-f{fill:#fff}.entrega .tela-j{fill:var(--ceu)}.entrega .filme-nota{font-size:16px;color:#ffffffc9;text-align:center}
 /* o quadro de foco enquadra o vídeo, como na apresentação */
 .tela{position:relative;width:100%;max-width:400px;margin:26px auto 14px;padding:14px;isolation:isolate}
 .tela video{display:block;width:100%;aspect-ratio:9/16;border-radius:20px;background:var(--ceu);object-fit:cover}
 .tela>svg{position:absolute;z-index:-1;width:104px}.tela-f{left:0;top:0;fill:var(--tinta)}.tela-j{right:0;bottom:0;fill:var(--azul)}
-#tocar{position:absolute;left:50%;top:50%;translate:-50% -50%;gap:14px;white-space:nowrap;box-shadow:0 10px 34px rgba(10,44,74,.35)}[hidden]{display:none!important}
+.tela .tocar{position:absolute;left:50%;top:50%;translate:-50% -50%;gap:14px;white-space:nowrap;box-shadow:0 10px 34px rgba(10,44,74,.35)}[hidden]{display:none!important}
 .filme .filme-nota{font-size:16px;color:var(--cinza);justify-self:center;text-align:center}
-@media(min-width:700px){.tela{max-width:none;padding:22px}.tela video{aspect-ratio:16/9;border-radius:24px}.tela>svg{width:200px}#tocar{left:7.2%;top:auto;bottom:13%;translate:none}}
+@media(min-width:700px){.tela{max-width:none;padding:22px}.tela video{aspect-ratio:16/9;border-radius:24px}.tela>svg{width:200px}.tela .tocar{left:7.2%;top:auto;bottom:13%;translate:none}}
 
 .prova{background:var(--tinta);color:#fff;padding-block:80px}.prova .largura{display:grid;gap:34px}.prova-fala{display:grid;gap:18px;align-content:center}.prova-fala>p{font-size:20px;color:#CFE4F3;max-width:24em}
 .demo-pe{display:flex;align-items:center;gap:18px;margin-top:8px}.demo-pe small{display:block;font-size:16px;color:#CFE4F3}.demo-pe .valor{font-family:Unbounded,Arial,sans-serif;font-size:clamp(46px,6vw,80px);line-height:1;letter-spacing:-.05em;color:var(--ceu);white-space:nowrap}
