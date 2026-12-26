@@ -115,7 +115,7 @@ const TRADUCOES = {
   'Rodapé': ['Footer', 'Pie de página'],
   'Imagem: Branding, Estratégia, Comunicação': ['Imagem: Branding, Strategy, Communication', 'Imagem: Branding, Estrategia, Comunicación'],
   'Um produto da': ['A product of', 'Un producto de'],
-  'Versão de teste. O cadastro ainda não está ligado, e galerias, clientes e preços são exemplos. Fotos: Unsplash.': ['Test version. Sign-up is not connected yet, and galleries, clients and prices are examples. Photos: Unsplash.', 'Versión de prueba. El registro aún no está conectado, y las galerías, los clientes y los precios son ejemplos. Fotos: Unsplash.'],
+  'Versão de teste. O cadastro e o login ainda não estão ligados, e galerias, clientes e preços são exemplos. Fotos: Unsplash.': ['Test version. Sign-up and login are not connected yet, and galleries, clients and prices are examples. Photos: Unsplash.', 'Versión de prueba. El registro y el acceso aún no están conectados, y las galerías, los clientes y los precios son ejemplos. Fotos: Unsplash.'],
   // Textos montados pelo app.js
   'Casal caminhando na areia': ['Couple walking on the sand', 'Pareja caminando por la arena'],
   'Noivos abraçados': ['Newlyweds embracing', 'Novios abrazados'],
@@ -149,6 +149,19 @@ const TRADUCOES = {
   'Assistir com som': ['Watch with sound', 'Ver con sonido'],
   'Narração em português, com legendas. As telas são ilustrativas.': ['Narrated in English, with subtitles. Screens are illustrative.', 'Narración en español, con subtítulos. Las pantallas son ilustrativas.'],
   'O vídeo não carregou. Recarregue a página e tente de novo.': ['The video did not load. Reload the page and try again.', 'El video no cargó. Recarga la página e inténtalo de nuevo.'],
+
+  // Login e contatos
+  'Entrar': ['Log in', 'Entrar'],
+  'Fechar': ['Close', 'Cerrar'],
+  'Entre no seu estúdio': ['Log in to your studio', 'Entra en tu estudio'],
+  'O acesso abre no lançamento. Por enquanto, nada do que você digitar é enviado ou guardado.': ['Access opens at launch. For now, nothing you type is sent or stored.', 'El acceso se abre con el lanzamiento. Por ahora, nada de lo que escribas se envía ni se guarda.'],
+  'Senha': ['Password', 'Contraseña'],
+  'Ainda não tem conta?': ['No account yet?', '¿Aún no tienes cuenta?'],
+  'Preencha um e-mail válido e a senha.': ['Enter a valid email and your password.', 'Escribe un correo válido y la contraseña.'],
+  'O acesso ainda não abriu. Nada foi enviado, e a senha já foi apagada desta tela.': ['Access is not open yet. Nothing was sent, and the password was cleared from this screen.', 'El acceso todavía no está abierto. No se envió nada y la contraseña se borró de esta pantalla.'],
+  'Instagram da Imagem Comunicação': ['Imagem Comunicação on Instagram', 'Instagram de Imagem Comunicação'],
+  'WhatsApp da Imagem Comunicação': ['Imagem Comunicação on WhatsApp', 'WhatsApp de Imagem Comunicação'],
+  '(33) 99974-6413': ['+55 33 99974-6413', '+55 33 99974-6413'],
 
   // Quem faz
   'Feita por quem vive de imagem.': ['Made by people who live by images.', 'Hecha por quienes viven de la imagen.'],
