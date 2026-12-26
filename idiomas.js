@@ -70,7 +70,8 @@ const TRADUCOES = {
   'Não cobramos comissão sobre as extras. O serviço de pagamento pode ter a tarifa dele, que você vê antes de ativar.': ['We charge no commission on extras. The payment service may have its own fee, which you see before you turn it on.', 'No cobramos comisión sobre las extras. El servicio de pago puede tener su tarifa, que ves antes de activarlo.'],
   'Serve para ensaio, família e formatura?': ['Does it work for portraits, families and graduations?', '¿Sirve para sesiones, familias y graduaciones?'],
   'Sim. A galeria funciona para qualquer trabalho em que o cliente precise escolher fotos.': ['Yes. The gallery works for any job where the client needs to pick photos.', 'Sí. La galería funciona para cualquier trabajo en el que el cliente tenga que elegir fotos.'],
-  'Quem faz a Foco50?': ['Who makes Foco50?', '¿Quién hace Foco50?'],
+  'Foco50': ['Focus50', 'Foco50'],
+  'Quem faz a Foco50?': ['Who makes Focus50?', '¿Quién hace Foco50?'],
   'A Imagem Comunicação, agência de branding, estratégia e comunicação.': ['Imagem Comunicação, a Brazilian branding, strategy and communication agency.', 'Imagem Comunicação, agencia brasileña de branding, estrategia y comunicación.'],
   'Posso cancelar quando quiser?': ['Can I cancel anytime?', '¿Puedo cancelar cuando quiera?'],
   'Sim, direto no painel, sem falar com ninguém. O acesso continua até o fim do período pago.': ['Yes, from your dashboard, without talking to anyone. You keep access until the end of the paid period.', 'Sí, desde el panel, sin hablar con nadie. El acceso sigue hasta el final del período pagado.'],
@@ -102,7 +103,7 @@ const TRADUCOES = {
   'Preencha o nome do estúdio e um e-mail válido.': ['Enter your studio name and a valid email.', 'Escribe el nombre del estudio y un correo válido.'],
 
   // Abertura e vídeo
-  'Abertura da Foco50': ['Foco50 opening', 'Apertura de Foco50'],
+  'Abertura da Foco50': ['Focus50 opening', 'Apertura de Foco50'],
   'Assistir à vinheta': ['Watch the opening', 'Ver la apertura'],
   'Ligar o som': ['Sound on', 'Activar sonido'],
   'Entrar no site': ['Enter the site', 'Entrar al sitio'],
@@ -110,17 +111,17 @@ const TRADUCOES = {
   'Assistir ao vídeo': ['Watch the video', 'Ver el video'],
   'Veja como funciona em 56 segundos.': ['See how it works in 56 seconds.', 'Mira cómo funciona en 56 segundos.'],
   'Do envio das fotos ao Pix recebido, com a escolha pronta para o Lightroom.': ['From upload to payment, with the selection ready for Lightroom.', 'De la subida de las fotos al pago, con la selección lista para Lightroom.'],
-  'Vídeo de apresentação da Foco50': ['Foco50 presentation video', 'Video de presentación de Foco50'],
+  'Vídeo de apresentação da Foco50': ['Focus50 presentation video', 'Video de presentación de Foco50'],
   'Assistir com som': ['Watch with sound', 'Ver con sonido'],
   'Narração em português, com legendas. As telas são ilustrativas.': ['Narrated in English, with subtitles. Screens are illustrative.', 'Narración en español, con subtítulos. Las pantallas son ilustrativas.'],
   'O vídeo não carregou. Recarregue a página e tente de novo.': ['The video did not load. Reload the page and try again.', 'El video no cargó. Recarga la página e inténtalo de nuevo.'],
 
   // Quem faz
   'Feita por quem vive de imagem.': ['Made by people who live by images.', 'Hecha por quienes viven de la imagen.'],
-  'A Foco50 nasceu dentro da Imagem Comunicação, agência brasileira de posicionamento e marketing estratégico. Todo dia a gente constrói marcas, dirige vídeos e vê de perto como uma boa foto muda a decisão de quem compra.': ['Foco50 was born inside Imagem Comunicação, a Brazilian agency for positioning and strategic marketing. Every day we build brands, direct videos and see up close how a good photo changes what people decide to buy.', 'Foco50 nació dentro de Imagem Comunicação, agencia brasileña de posicionamiento y marketing estratégico. Todos los días construimos marcas, dirigimos videos y vemos de cerca cómo una buena foto cambia la decisión de quien compra.'],
+  'A Foco50 nasceu dentro da Imagem Comunicação, agência brasileira de posicionamento e marketing estratégico. Todo dia a gente constrói marcas, dirige vídeos e vê de perto como uma boa foto muda a decisão de quem compra.': ['Focus50 was born inside Imagem Comunicação, a Brazilian agency for positioning and strategic marketing. Every day we build brands, direct videos and see up close how a good photo changes what people decide to buy.', 'Foco50 nació dentro de Imagem Comunicação, agencia brasileña de posicionamiento y marketing estratégico. Todos los días construimos marcas, dirigimos videos y vemos de cerca cómo una buena foto cambia la decisión de quien compra.'],
   'Levamos esse olhar para a sua entrega: a galeria carrega a marca do seu estúdio, valoriza o seu trabalho e conduz o cliente até a escolha.': ['We bring that eye to your delivery: the gallery carries your studio brand, shows your work at its best and guides the client to the final pick.', 'Llevamos esa mirada a tu entrega: la galería lleva la marca de tu estudio, valora tu trabajo y guía al cliente hasta la elección.'],
   'Imagem Comunicação: branding, estratégia, comunicação': ['Imagem Comunicação: branding, strategy, communication', 'Imagem Comunicação: branding, estrategia, comunicación'],
-  'O que a Imagem trouxe para a Foco50': ['What Imagem brought to Foco50', 'Lo que Imagem aportó a Foco50'],
+  'O que a Imagem trouxe para a Foco50': ['What Imagem brought to Focus50', 'Lo que Imagem aportó a Foco50'],
   'Marca reduz objeção': ['A strong brand eases doubts', 'Una marca fuerte reduce objeciones'],
   'Quando a entrega tem a cara do seu estúdio, o cliente chega ao preço das extras já confiando.': ['When the delivery looks like your studio, the client already trusts you by the time they see the price of the extras.', 'Cuando la entrega tiene la identidad de tu estudio, el cliente llega al precio de las extras ya con confianza.'],
   'Constância supera picos': ['Consistency beats spikes', 'La constancia supera los picos'],
@@ -135,7 +136,7 @@ const TRADUCOES = {
 // Legendas do vídeo: início, fim, português, inglês, espanhol
 const LEGENDAS = [
   [0.6, 5.9, 'Depois do casamento, vem a parte demorada: fazer o cliente escolher as fotos.', 'After the wedding comes the slow part: getting your client to choose the photos.', 'Después de la boda viene la parte lenta: que el cliente elija las fotos.'],
-  [6.3, 10.1, 'Com a Foco50, tudo acontece em uma galeria só.', 'With Foco50, it all happens in a single gallery.', 'Con Foco50, todo ocurre en una sola galería.'],
+  [6.3, 10.1, 'Com a Foco50, tudo acontece em uma galeria só.', 'With Focus50, it all happens in a single gallery.', 'Con Foco50, todo ocurre en una sola galería.'],
   [10.4, 13.2, 'Você cria o projeto e envia as fotos.', 'You create the project and upload the photos.', 'Creas el proyecto y subes las fotos.'],
   [13.4, 18.2, 'Define quantas entram no pacote e quanto custa cada foto a mais.', 'Set how many are included, and what each extra photo costs.', 'Defines cuántas incluye el paquete y cuánto cuesta cada foto extra.'],
   [18.4, 21.4, 'Depois, é só mandar o link pelo WhatsApp.', 'Then just send the link to your client.', 'Después, solo envías el enlace por WhatsApp.'],
@@ -145,5 +146,5 @@ const LEGENDAS = [
   [34.1, 37.5, 'Ele paga no Pix, e as fotos são liberadas.', 'They pay by card, and the photos unlock.', 'Paga con tarjeta, y las fotos se liberan.'],
   [37.6, 40.6, 'Para você, a escolha chega pronta.', 'For you, the selection arrives ready.', 'A ti te llega la selección lista.'],
   [40.8, 45.2, 'Copie a lista, filtre no Lightroom e comece a tratar.', 'Copy the list, filter in Lightroom, and start editing.', 'Copia la lista, filtra en Lightroom y empieza a editar.'],
-  [45.7, 51.8, 'Foco50. Seu cliente escolhe. Você vende mais fotos.', 'Foco50. Your client picks. You sell more photos.', 'Foco50. Tu cliente elige. Tú vendes más fotos.']
+  [45.7, 51.8, 'Foco50. Seu cliente escolhe. Você vende mais fotos.', 'Focus50. Your client picks. You sell more photos.', 'Foco50. Tu cliente elige. Tú vendes más fotos.']
 ];

@@ -23,7 +23,13 @@ document.querySelectorAll('[alt], [aria-label], meta[name=description]').forEach
   const pt = el.getAttribute(k);
   if (pt) TEXTOS.push([v => el.setAttribute(k, v), pt, pt]);
 }));
-const traduzirPagina = () => TEXTOS.forEach(([por, pt, original]) => por(original.replace(pt, () => t(pt))));
+// Em inglês a marca é Focus50, com logo próprio; nos outros idiomas, Foco50
+const LOGOS = [...document.querySelectorAll('img[src^="marca/logo-"]')].map(img => [img, img.getAttribute('src')]);
+const traduzirPagina = () => {
+  TEXTOS.forEach(([por, pt, original]) => por(original.replace(pt, () => t(pt))));
+  document.title = t('Foco50');
+  LOGOS.forEach(([img, src]) => { img.src = idioma === 'en' ? src.replace('logo-', 'logo-en-') : src; });
+};
 
 const dinheiro = v => v.toLocaleString(CONFIG[idioma].formato, { style: 'currency', currency: CONFIG[idioma].moeda, maximumFractionDigits: v % 1 ? 2 : 0, minimumFractionDigits: v % 1 ? 2 : 0 });
 const conta = (n, um, varios) => n + ' ' + t(n === 1 ? um : varios);
