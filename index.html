@@ -29,6 +29,7 @@
   <a href="#topo" class="logo"><img src="marca/logo-ceu.svg" alt="Foco50" width="158" height="28"></a>
   <nav aria-label="Principal">
     <a href="#como-funciona">Como funciona</a>
+    <a href="#entrega">Entrega</a>
     <a href="#calculadora">Calculadora</a>
     <a href="#planos">Planos</a>
     <a href="#duvidas">Dúvidas</a>
@@ -84,6 +85,37 @@
     </ol>
   </section>
 
+  <section class="entrega" id="entrega">
+    <div class="largura">
+      <div class="entrega-fala">
+        <h2>A entrega com a cara do seu estúdio.</h2>
+        <p>O cliente recebe as fotos prontas como um presente seu. Experimente com a sua marca e toque no lacre.</p>
+        <div class="entrega-campos">
+          <label for="e-nome">Nome do seu estúdio</label>
+          <input id="e-nome" maxlength="28" autocomplete="off">
+          <fieldset><legend>Cor</legend><div class="cores" id="e-cores"></div></fieldset>
+          <fieldset><legend>Letra</legend><div class="opcoes" id="e-letras"></div></fieldset>
+          <fieldset><legend>Abertura</legend><div class="opcoes" id="e-aberturas"></div></fieldset>
+        </div>
+      </div>
+      <div class="palco" id="palco">
+        <button type="button" class="envelope" id="e-abrir"><i class="env-fundo"></i><img src="img/44.jpg" alt="" loading="lazy"><i class="env-frente"></i><i class="env-aba"></i><span class="lacre" id="e-lacre"></span></button>
+        <div class="cartao"><p class="assinado" id="e-casal">Marina e Téo</p><p id="e-dica" role="status"></p><button type="button" class="falso" id="e-voltar" hidden>Ver de novo</button></div>
+      </div>
+      <div class="junto">
+        <h3>O que vai junto, você liga ou desliga</h3>
+        <dl>
+          <div><dt>Baixar as fotos</dt><dd>Em alta ou no tamanho das redes sociais.</dd></div>
+          <div><dt>Apresentação</dt><dd>As fotos passam em tela cheia, boa para ver na TV.</dd></div>
+          <div><dt>Link da família</dt><dd>Todos veem o álbum. Só o cliente baixa em alta.</dd></div>
+          <div><dt>Álbum e quadro</dt><dd>O cliente vê a foto na parede e pede orçamento a você.</dd></div>
+          <div><dt>Avaliação</dt><dd>A pergunta aparece no fim do álbum.</dd></div>
+          <div><dt>Mensagem de um ano</dt><dd>No aniversário do trabalho, o cliente revê as fotos e lembra de você.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <section class="calc" id="calculadora">
     <div class="largura">
       <div class="calc-fala">
@@ -108,7 +140,7 @@
     <h2>A foto aparece.<br>O trabalho some.</h2>
     <div class="recurso">
       <div class="quadro celular"><img src="img/36.jpg" alt="Capa da galeria no celular" loading="lazy"><div><b>Marina<br>e Téo</b><p>Escolha 5, que já estão no pacote.</p><span class="falso">Ver as fotos</span></div></div>
-      <div><h3>Uma galeria com cara de presente</h3><p>Capa em tela cheia, fotos sem corte e o nome do casal. A marca do seu estúdio assina a entrega.</p><p>Se quiser, aplique marca d’água até o pagamento.</p></div>
+      <div><h3>A foto ocupa a tela inteira</h3><p>Capa com o nome do casal, fotos sem corte e nada disputando a atenção na hora de escolher.</p><p>Se quiser, aplique marca d’água até o pagamento.</p></div>
     </div>
     <div class="recurso inverso">
       <div class="quadro conta"><p><span>5 fotos incluídas</span><span>No pacote</span></p><p><span>3 fotos extras</span><span>R$ 75,00</span></p><p><span>Desconto de 10%</span><span>− R$ 7,50</span></p><p class="soma"><b>Total a pagar</b><b>R$ 67,50</b></p><span class="falso azul">Enviar e pagar no Pix</span></div>
@@ -123,7 +155,7 @@
   <section class="planos" id="planos">
     <div class="largura">
       <div class="planos-topo">
-        <div><h2>Planos</h2><p>Sem comissão nossa sobre as suas vendas. Preços de exemplo, ainda em definição.</p></div>
+        <div><h2>Planos</h2><p>Sem comissão nossa sobre as suas vendas. Preços e recursos de exemplo, ainda em definição.</p></div>
         <div class="troca" role="group" aria-label="Forma de cobrança"><button type="button" id="mensal" aria-pressed="true">Mensal</button><button type="button" id="anual" aria-pressed="false">Anual, 20% menos</button></div>
       </div>
       <div class="planos-lista" id="planos-lista"></div>
@@ -180,7 +212,7 @@
 
 <footer class="rodape"><div class="largura">
   <img src="marca/logo-escuro.svg" alt="Foco50" width="181" height="32">
-  <nav aria-label="Rodapé"><a href="#como-funciona">Como funciona</a><a href="#calculadora">Calculadora</a><a href="#planos">Planos</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a><button type="button" id="rever">Rever a abertura</button></nav>
+  <nav aria-label="Rodapé"><a href="#como-funciona">Como funciona</a><a href="#entrega">Entrega</a><a href="#calculadora">Calculadora</a><a href="#planos">Planos</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a><button type="button" id="rever">Rever a abertura</button></nav>
   <p class="nota-teste">Versão de teste. O cadastro ainda não está ligado, e galerias, clientes e preços são exemplos. Fotos: Unsplash.</p>
   <p class="casa"><span>Um produto da</span><img src="marca/imagem-comunicacao-branco.png" alt="Imagem Comunicação" width="116" height="57"></p>
 </div></footer>

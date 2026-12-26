@@ -144,17 +144,59 @@ const calcular = () => {
 $('calc').addEventListener('input', calcular);
 $('calc').addEventListener('submit', e => e.preventDefault());
 
+// Entrega personalizada: a seção inteira veste a marca do estúdio de quem visita
+const CORES = [['#7A2E3A', 'Vinho'], ['#1F4D3F', 'Verde-mata'], ['#24406E', 'Azul-marinho'], ['#A66E17', 'Mostarda'], ['#2B2B2B', 'Preto']];
+const LETRAS = [['Clássica', '"Letra Bodoni",Georgia,serif', 500], ['Delicada', '"Letra Italiana",Georgia,serif', 400], ['Marcante', '"Letra Anton",Impact,sans-serif', 400]];
+const ABERTURAS = [['Envelope', 'Toque no lacre para abrir'], ['Revelar no escuro', 'Toque no papel para revelar']];
+const entrega = { cor: 0, letra: 0, abertura: 0, nome: null, aberta: false };
+$('e-cores').innerHTML = CORES.map(([cor], i) => `<button type="button" data-cor="${i}" style="background:${cor}"></button>`).join('');
+$('e-letras').innerHTML = LETRAS.map(([, fonte, peso], i) => `<button type="button" data-letra="${i}" style="font-family:${fonte.replace(/"/g, "'")};font-weight:${peso}"></button>`).join('');
+$('e-aberturas').innerHTML = ABERTURAS.map((a, i) => `<button type="button" data-abertura="${i}"></button>`).join('');
+const vestirEntrega = () => {
+  const { cor, letra, abertura, aberta } = entrega, nome = (entrega.nome || '').trim() || t('Estúdio Varanda');
+  const secao = $('entrega').style, dica = t(ABERTURAS[abertura][1]);
+  secao.setProperty('--estudio', CORES[cor][0]);
+  secao.setProperty('--letra', LETRAS[letra][1]);
+  secao.setProperty('--peso', LETRAS[letra][2]);
+  if (entrega.nome === null) $('e-nome').value = nome;
+  // a inicial do lacre ignora a palavra "estúdio"
+  $('e-lacre').textContent = [...(nome.replace(/^(est[úu]dio|studio|foto)\s+/i, '') || nome)][0].toUpperCase();
+  [['cor', cor, CORES.map(c => c[1])], ['letra', letra, LETRAS.map(l => l[0])], ['abertura', abertura, ABERTURAS.map(a => a[0])]].forEach(([tipo, atual, nomes]) =>
+    document.querySelectorAll(`[data-${tipo}]`).forEach((b, i) => {
+      b.setAttribute('aria-pressed', i === atual);
+      if (tipo === 'cor') b.setAttribute('aria-label', t(nomes[i])); else b.textContent = t(nomes[i]);
+    }));
+  $('palco').classList.toggle('escuro', abertura === 1);
+  $('palco').classList.toggle('aberta', aberta);
+  $('e-abrir').disabled = aberta;
+  $('e-abrir').setAttribute('aria-label', dica);
+  $('e-dica').textContent = aberta ? `${t('Com carinho,')} ${nome}` : dica;
+  $('e-voltar').hidden = !aberta;
+};
+$('e-nome').addEventListener('input', e => { entrega.nome = e.target.value; vestirEntrega(); });
+$('entrega').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const [tipo, valor] = Object.entries(b.dataset)[0] || [];
+  if (tipo) entrega[tipo] = +valor;
+  if (tipo === 'abertura' || b.id === 'e-voltar') entrega.aberta = false;
+  if (b.id === 'e-abrir') entrega.aberta = true;
+  vestirEntrega();
+  if (b.id === 'e-abrir') $('e-voltar').focus({ preventScroll: true });
+  if (b.id === 'e-voltar') $('e-abrir').focus({ preventScroll: true });
+});
+
 // Lista de escolhidas
 $('lista').innerHTML = [['23', 1], ['49', 0], ['17', 1], ['50', 1], ['40', 0], ['44', 1]].map((f, i) => `<figure><div class="foto ${f[1] ? 'sim' : 'nao'}"><img src="img/${f[0]}.jpg" alt="" loading="lazy"><i></i></div>IMG_0${401 + i * 11}</figure>`).join('');
 
 // Planos (valores de exemplo)
-const PLANOS = [['Grátis', '2 GB', '3 projetos ativos', 'Extras no Pix'], ['Solo', '50 GB', 'Projetos sem limite', 'Pix e cartão'], ['Estúdio', '200 GB', 'Projetos sem limite', 'Pix, cartão e 3 pessoas'], ['Volume', '500 GB', 'Projetos sem limite', 'Pix, cartão e 10 pessoas']];
+const PLANOS = [['Grátis', '2 GB', '3 projetos ativos', 'Extras no Pix', 'Entrega com a sua marca'], ['Solo', '50 GB', 'Projetos sem limite', 'Pix e cartão', 'Entrega com a sua marca'], ['Estúdio', '200 GB', 'Projetos sem limite', 'Pix, cartão e 3 pessoas', 'Sua marca, álbum e quadro, mensagem de um ano'], ['Volume', '500 GB', 'Projetos sem limite', 'Pix, cartão e 10 pessoas', 'Sua marca, álbum e quadro, mensagem de um ano']];
 let anual = false;
 const mostrarPlanos = () => {
   $('mensal').setAttribute('aria-pressed', !anual); $('anual').setAttribute('aria-pressed', anual);
-  $('planos-lista').innerHTML = PLANOS.map(([nome, espaco, projetos, pagamento], i) => {
+  $('planos-lista').innerHTML = PLANOS.map(([nome, espaco, projetos, pagamento, entrega], i) => {
     const mes = CONFIG[idioma].planos[i], nota = !mes ? 'Sem cartão de crédito' : anual ? 'Cobrado uma vez por ano' : 'Cobrado todo mês';
-    return `<div class="plano"><h3>${t(nome)}</h3><p class="preco">${dinheiro(anual ? Math.round(mes * .8) : mes)}${mes ? ` <small>${t('por mês')}</small>` : ''}</p><p class="nota">${t(nota)}</p><p><strong>${espaco}</strong> ${t('de espaço')}<br>${t(projetos)}<br>${t(pagamento)}</p><a href="#criar-conta">${t('Escolher')} ${t(nome)}</a></div>`;
+    return `<div class="plano"><h3>${t(nome)}</h3><p class="preco">${dinheiro(anual ? Math.round(mes * .8) : mes)}${mes ? ` <small>${t('por mês')}</small>` : ''}</p><p class="nota">${t(nota)}</p><p><strong>${espaco}</strong> ${t('de espaço')}<br>${t(projetos)}<br>${t(pagamento)}<br>${t(entrega)}</p><a href="#criar-conta">${t('Escolher')} ${t(nome)}</a></div>`;
   }).join('');
 };
 $('mensal').addEventListener('click', () => { anual = false; mostrarPlanos(); });
@@ -174,7 +216,7 @@ const aplicarIdioma = () => {
   $('idioma').value = idioma;
   $('c-preco').value = CONFIG[idioma].extra;
   $('aviso').textContent = '';
-  traduzirPagina(); focar(); contar(); calcular(); mostrarPlanos(); legendar(); pararFilme();
+  traduzirPagina(); focar(); contar(); vestirEntrega(); calcular(); mostrarPlanos(); legendar(); pararFilme();
 };
 $('idioma').addEventListener('change', e => { idioma = e.target.value; guardar(idioma); aplicarIdioma(); });
 aplicarIdioma();
