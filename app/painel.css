@@ -11,8 +11,10 @@ h2{font-size:clamp(21px,2vw,27px)}
 .menu .ic{display:none}.menu [aria-current]{background:var(--nevoa)}@media(hover:hover){.menu a:hover{background:var(--nevoa)}}
 .tem-novidade:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--azul)}
 .fora .menu{display:none}
+#idioma{min-height:44px;padding:0 10px;border:2px solid var(--tinta);border-radius:22px;background:#fff;color:var(--tinta);font-weight:700;font-size:16px;cursor:pointer}
+[data-moeda=BRL] .so-cartao,[data-moeda=USD] .so-pix{display:none}
 @media(max-width:759px){
-  .barra .largura{height:60px;justify-content:center}.barra .logo{margin:0}.barra .logo img{height:23px}
+  .barra .largura{height:60px;justify-content:space-between}.barra .logo{margin:0}.barra .logo img{height:23px}
   .menu{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linha)}
   .menu a{flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:0;font-size:14px;border-radius:14px}.menu .ic{display:block}
   .tem-novidade:after{position:absolute;top:6px;left:calc(50% + 10px)}

@@ -219,6 +219,7 @@ $('cadastro').addEventListener('submit', e => {
 const aplicarIdioma = () => {
   document.documentElement.lang = CONFIG[idioma].html;
   $('idioma').value = idioma;
+  document.querySelector('.entrar').href = `painel/?lang=${idioma}`;
   $('c-preco').value = CONFIG[idioma].extra;
   $('aviso').textContent = '';
   traduzirPagina(); focar(); contar(); vestirEntrega(); calcular(); mostrarPlanos(); FILMES.forEach(f => { f.legendar(); f.parar(); });
