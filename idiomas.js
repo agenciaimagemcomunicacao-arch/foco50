@@ -17,7 +17,7 @@ const TRADUCOES = {
   'Teste grátis': ['Free trial', 'Prueba gratis'],
   'Teste grátis por 14 dias': ['14-day free trial', 'Prueba gratis por 14 días'],
   'Começar o teste grátis': ['Start free trial', 'Empezar la prueba gratis'],
-  'Use o Profissional completo, sem cadastrar cartão. No fim, escolha um plano para continuar. Nada é cobrado sem você assinar.': ['Use everything in Professional, no card needed. When it ends, choose a plan to continue. You won’t be charged unless you subscribe.', 'Usa el Profesional completo, sin registrar tarjeta. Al final, elige un plan para continuar. No se cobra nada si no te suscribes.'],
+  'Use o Essencial, com 30 GB de espaço, sem cadastrar cartão. No fim, escolha um plano para continuar. Nada é cobrado sem você assinar.': ['Use the Essential plan, with 30 GB of space, no card needed. When it ends, choose a plan to continue. You won’t be charged unless you subscribe.', 'Usa el plan Esencial, con 30 GB de espacio, sin registrar tarjeta. Al final, elige un plan para continuar. No se cobra nada si no te suscribes.'],
   'O que acontece depois dos 14 dias de teste?': ['What happens after the 14-day trial?', '¿Qué pasa después de los 14 días de prueba?'],
   'Para continuar, você escolhe um plano e assina. Se não assinar, nada é cobrado, porque o teste não pede cartão.': ['To continue, you choose a plan and subscribe. If you don’t, you won’t be charged, because the trial doesn’t ask for a card.', 'Para continuar, eliges un plan y te suscribes. Si no lo haces, no se cobra nada, porque la prueba no pide tarjeta.'],
   'Seu cliente escolhe. Você vende mais fotos.': ['Your client picks. You sell more photos.', 'Tu cliente elige. Tú vendes más fotos.'],
