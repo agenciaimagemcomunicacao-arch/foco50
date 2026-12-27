@@ -33,7 +33,7 @@ const TRADUCOES = {
   'O Pix cai, a foto é liberada': ['They pay, the photos unlock', 'Paga y las fotos se liberan'],
   'As extras são pagas na galeria. Você recebe a lista pronta para filtrar no Lightroom.': ['Extras are paid for in the gallery. You get a list ready to filter in Lightroom.', 'Las extras se pagan en la galería. Recibes la lista lista para filtrar en Lightroom.'],
   'Quanto valem as fotos que ficam de fora?': ['What are the photos left behind worth?', '¿Cuánto valen las fotos que se quedan fuera?'],
-  'Mude os números para a realidade do seu estúdio.': ['Change the numbers to match your studio.', 'Ajusta los números a la realidad de tu estudio.'],
+  'Passe o mouse ou deslize o dedo em cada linha até chegar aos números do seu estúdio.': ['Move your mouse or slide your finger along each line until the numbers match your studio.', 'Pasa el ratón o desliza el dedo por cada línea hasta llegar a los números de tu estudio.'],
   'por mês em fotos extras': ['a month in extra photos', 'al mes en fotos extras'],
   'Trabalhos por mês': ['Shoots per month', 'Trabajos al mes'],
   'Extras por cliente': ['Extras per client', 'Extras por cliente'],

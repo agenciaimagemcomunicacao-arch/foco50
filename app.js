@@ -149,6 +149,62 @@ const calcular = () => {
 $('calc').addEventListener('input', calcular);
 $('calc').addEventListener('submit', e => e.preventDefault());
 
+// A linha inteira é o controle: o mouse muda só de passar, o dedo muda ao deslizar ou tocar.
+// O iPhone só arrasta o controle nativo pela bolinha, por isso o valor vem da posição na linha.
+let mostrando = 0; // demonstração em andamento
+document.querySelectorAll('.regua').forEach(regua => {
+  const campo = regua.querySelector('input'), BOLINHA = 30;
+  let x = 0, y = 0, apertou = false, desliza = false;
+  const levar = e => {
+    cancelAnimationFrame(mostrando);
+    const r = campo.getBoundingClientRect(), parte = Math.min(1, Math.max(0, (e.clientX - r.left - BOLINHA / 2) / (r.width - BOLINHA)));
+    campo.value = +campo.min + parte * (campo.max - campo.min); // o navegador arredonda para o passo
+    regua.classList.add('mexendo'); calcular();
+  };
+  const soltar = () => { apertou = desliza = false; regua.classList.remove('mexendo'); };
+  const marcar = e => { x = e.clientX; y = e.clientY; };
+  regua.addEventListener('pointerenter', marcar);
+  regua.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    marcar(e); apertou = true;
+    if (e.pointerType === 'mouse') { regua.setPointerCapture(e.pointerId); desliza = true; levar(e); }
+  });
+  regua.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' && !apertou) return;
+    // Quem só atravessa a linha na vertical, para rolar ou chegar à de baixo, não muda nada
+    if (!desliza) {
+      const dx = Math.abs(e.clientX - x), dy = Math.abs(e.clientY - y);
+      if (Math.max(dx, dy) < 6) return;
+      if (dx <= dy) { marcar(e); return; }
+      desliza = true;
+    }
+    levar(e);
+  });
+  regua.addEventListener('pointerup', e => {
+    if (apertou) levar(e);
+    if (e.pointerType === 'mouse') { apertou = false; if (!regua.matches(':hover')) soltar(); } else soltar();
+  });
+  regua.addEventListener('pointercancel', soltar);
+  regua.addEventListener('pointerleave', () => { if (!apertou) soltar(); });
+});
+
+// Na primeira vez que a calculadora aparece, as linhas correm sozinhas até o exemplo e mostram que se mexem
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const olho = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    olho.disconnect();
+    const campos = [...document.querySelectorAll('.regua input')], fim = campos.map(c => +c.value), inicio = performance.now();
+    const passo = agora => {
+      const p = Math.min(1, Math.max(0, (agora - inicio) / 1400)), suave = 1 - (1 - p) ** 3;
+      campos.forEach((c, i) => { c.value = +c.min + suave * (fim[i] - c.min); });
+      calcular();
+      if (p < 1) mostrando = requestAnimationFrame(passo);
+    };
+    mostrando = requestAnimationFrame(passo);
+  }, { threshold: .6 });
+  olho.observe($('calc'));
+}
+
 // Entrega personalizada: a seção inteira veste a marca do estúdio de quem visita
 const CORES = [['#7A2E3A', 'Vinho'], ['#1F4D3F', 'Verde-mata'], ['#24406E', 'Azul-marinho'], ['#A66E17', 'Mostarda'], ['#2B2B2B', 'Preto']];
 const LETRAS = [['Clássica', '"Letra Bodoni",Georgia,serif', 500], ['Delicada', '"Letra Italiana",Georgia,serif', 400], ['Marcante', '"Letra Anton",Impact,sans-serif', 400]];
