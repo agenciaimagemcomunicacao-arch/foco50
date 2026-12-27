@@ -169,6 +169,8 @@ const TRADUCOES = {
   'Entrar': ['Log in', 'Entrar'],
   'Instagram da Imagem Comunicação': ['Imagem Comunicação on Instagram', 'Instagram de Imagem Comunicação'],
   'WhatsApp da Imagem Comunicação': ['Imagem Comunicação on WhatsApp', 'WhatsApp de Imagem Comunicação'],
+  'Sons ligados': ['Sounds on', 'Sonidos activados'],
+  'Sons desligados': ['Sounds off', 'Sonidos desactivados'],
   'E-mail da Imagem Comunicação': ['Email Imagem Comunicação', 'Correo de Imagem Comunicação'],
   '(33) 99974-6413': ['+55 33 99974-6413', '+55 33 99974-6413'],
 

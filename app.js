@@ -34,10 +34,13 @@ const traduzirPagina = () => {
 const dinheiro = v => v.toLocaleString(CONFIG[idioma].formato, { style: 'currency', currency: CONFIG[idioma].moeda, maximumFractionDigits: v % 1 ? 2 : 0, minimumFractionDigits: v % 1 ? 2 : 0 });
 const conta = (n, um, varios) => n + ' ' + t(n === 1 ? um : varios);
 
+// Recomeça a animação mesmo que a anterior ainda esteja no meio
+const animar = (el, tira, poe) => { el.classList.remove(...tira); void el.offsetWidth; el.classList.add(...poe); };
+
 // Galeria de demonstração na abertura
 const NO_PACOTE = 3;
 const FOTOS = [['36', 'Casal caminhando na areia', 1], ['02', 'Noivos abraçados', 0], ['43', 'Noiva de costas para o mar', 1], ['03', 'Noivos comemorando', 1], ['37', 'Noivos nas pedras', 0], ['00', 'Casal olhando o mar', 0]];
-$('demo-fotos').innerHTML = FOTOS.map(f => `<button type="button" class="foto" aria-pressed="${!!f[2]}" aria-label="${f[1]}"><img src="img/${f[0]}.jpg" alt=""><i></i></button>`).join('');
+$('demo-fotos').innerHTML = FOTOS.map(f => `<button type="button" class="foto" aria-pressed="${!!f[2]}" aria-label="${f[1]}"><img src="img/${f[0]}.jpg" alt=""><i></i><span class="mira"></span><span class="ganho" aria-hidden="true"></span></button>`).join('');
 const contar = () => {
   const n = document.querySelectorAll('#demo-fotos [aria-pressed=true]').length, extras = Math.max(0, n - NO_PACOTE);
   document.querySelectorAll('#demo-fotos button').forEach((b, i) => b.setAttribute('aria-label', t(FOTOS[i][1])));
@@ -48,20 +51,27 @@ const contar = () => {
 $('demo-fotos').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
-  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  const escolheu = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', escolheu);
   contar();
+  const extra = escolheu && document.querySelectorAll('#demo-fotos [aria-pressed=true]').length > NO_PACOTE;
+  b.querySelector('.ganho').textContent = `+ ${dinheiro(CONFIG[idioma].extra)}`;
+  animar(b, ['fecha', 'abre', 'extra'], escolheu ? ['fecha', ...(extra ? ['extra'] : [])] : ['abre']);
+  if (extra) animar($('demo-valor'), ['subiu'], ['subiu']);
+  comSom(() => escolheu ? batida(som.currentTime + .1, .45) : batida(som.currentTime, .4, true));
 });
 
 // O disparo da câmera, feito aqui mesmo: o obturador fecha e abre, nos tempos da animação em style.css.
 // O navegador só libera som depois de um toque
-let som, dedo = false, espera = false;
+let som, dedo = false, espera = false, mudo = false;
+try { mudo = localStorage.getItem('foco50-mudo') === '1'; } catch { /* sem armazenamento, começa com som */ }
 const FECHA = .1, ABRE = .36;
-const batida = (quando, forca) => {
+const batida = (quando, forca, suave) => {
   const n = Math.round(som.sampleRate * .09), ruido = som.createBufferSource();
   ruido.buffer = som.createBuffer(1, n, som.sampleRate);
   ruido.buffer.getChannelData(0).forEach((_, i, onda) => { onda[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 6; });
   // o estalo das lâminas e o corpo da câmera
-  [['bandpass', 3200, 1.1], ['lowpass', 700, 1.6]].forEach(([tipo, tom, volume]) => {
+  (suave ? [['lowpass', 1100, 1.3]] : [['bandpass', 3200, 1.1], ['lowpass', 700, 1.6]]).forEach(([tipo, tom, volume]) => {
     const filtro = som.createBiquadFilter(), ganho = som.createGain();
     filtro.type = tipo; filtro.frequency.value = tom; ganho.gain.value = volume * forca;
     ruido.connect(filtro).connect(ganho).connect(som.destination);
@@ -71,8 +81,8 @@ const batida = (quando, forca) => {
 const disparar = () => {
   const foco = $('foco');
   espera = false;
-  foco.classList.remove('travou'); void foco.offsetWidth; foco.classList.add('travou');
-  if (som && som.state === 'running') { batida(som.currentTime + FECHA, 1); batida(som.currentTime + ABRE, .8); }
+  animar(foco, ['travou'], ['travou']);
+  if (!mudo && som && som.state === 'running') { batida(som.currentTime + FECHA, 1); batida(som.currentTime + ABRE, .8); }
   if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(12);
 };
 const ligarSom = () => {
@@ -81,6 +91,18 @@ const ligarSom = () => {
   som = som || new Audio();
   if (som.state !== 'running') som.resume().then(() => { if (espera) disparar(); }, () => {});
 };
+// Som de um toque: se o navegador ainda está liberando o áudio, sai assim que ele libera
+const comSom = fn => {
+  if (mudo) return;
+  ligarSom();
+  if (som && som.state === 'running') fn(); else if (som) som.resume().then(fn, () => {});
+};
+const mostrarSons = () => { $('sons').classList.toggle('mudo', mudo); $('sons-texto').textContent = t(mudo ? 'Sons desligados' : 'Sons ligados'); };
+$('sons').addEventListener('click', () => {
+  mudo = !mudo; mostrarSons();
+  try { localStorage.setItem('foco50-mudo', mudo ? '1' : '0'); } catch { /* vale só nesta visita */ }
+  comSom(() => batida(som.currentTime, .45));
+});
 ['pointerup', 'touchend', 'click', 'keydown'].forEach(tipo => document.addEventListener(tipo, ligarSom, { passive: true }));
 document.addEventListener('pointerdown', e => { dedo = e.pointerType !== 'mouse'; }, { passive: true });
 // Se o som não vier logo depois de soltar o dedo, o disparo sai só com o movimento
@@ -101,7 +123,7 @@ const focar = () => {
   if (pronto && !travado) {
     travado = true;
     // No primeiro toque da visita o som ainda está preso: o disparo espera o dedo soltar para sair com som
-    if (dedo && (!som || som.state !== 'running')) espera = true; else disparar();
+    if (dedo && !mudo && (!som || som.state !== 'running')) espera = true; else disparar();
   } else if (falta > .15) { travado = espera = false; $('foco').classList.remove('travou'); }
 };
 $('anel').addEventListener('input', focar);
@@ -345,7 +367,7 @@ const aplicarIdioma = () => {
   document.querySelectorAll('.textos').forEach(a => { a.href = `${a.getAttribute('href').split('?')[0]}?lang=${idioma}`; });
   $('c-preco').value = CONFIG[idioma].extra;
   $('aviso').textContent = '';
-  traduzirPagina(); focar(); contar(); vestirEntrega(); calcular(); mostrarPlanos(); FILMES.forEach(f => { f.legendar(); f.parar(); });
+  traduzirPagina(); mostrarSons(); focar(); contar(); vestirEntrega(); calcular(); mostrarPlanos(); FILMES.forEach(f => { f.legendar(); f.parar(); });
 };
 $('idioma').addEventListener('change', e => { idioma = e.target.value; guardar(idioma); aplicarIdioma(); });
 aplicarIdioma();

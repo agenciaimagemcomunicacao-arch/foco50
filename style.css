@@ -104,6 +104,26 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .foto[aria-pressed=true]:after,.foto.sim:after{opacity:1}.foto[aria-pressed=true] i,.foto.sim i{background:var(--ceu)}
 .foto[aria-pressed=true] i:before,.foto.sim i:before,.foto[aria-pressed=true] i:after,.foto.sim i:after{background:var(--tinta);transform:none}
 .foto[aria-pressed=true] i:after,.foto.sim i:after{background:#fff}
+/* ao escolher, o quadro em F fecha sobre a foto e vai para o canto; ao desmarcar, ele se abre. O i é a marca que fica */
+.mira{position:absolute;inset:0;opacity:0;pointer-events:none;transform-origin:calc(100% - 33px) 33px;background:rgba(10,44,74,.42)}
+.mira:before,.mira:after{content:"";position:absolute;inset:29%;background:#fff}
+.mira:before{clip-path:polygon(0 0,64% 0,64% 24%,24% 24%,24% 38%,54% 38%,54% 62%,24% 62%,24% 100%,0 100%)}
+.mira:after{background:var(--ceu);clip-path:polygon(100% 36%,100% 100%,36% 100%,36% 76%,76% 76%,76% 36%)}
+.fecha .mira{animation:mira-fecha .46s}.fecha .mira:before{animation:mira-f .46s}.fecha .mira:after{animation:mira-j .46s}.fecha i{animation:marca-chega .46s}.fecha img{animation:foto-aperta .46s}
+.abre .mira{background:none;animation:mira-abre .3s ease-out}.abre .mira:before{animation:solta-f .3s ease-out}.abre .mira:after{animation:solta-j .3s ease-out}
+@keyframes mira-fecha{0%{opacity:0}18%,56%{opacity:1;transform:none;background-color:rgba(10,44,74,.42)}64%{transform:none;background-color:transparent;animation-timing-function:ease-in}100%{opacity:0;transform:scale(.24);background-color:transparent}}
+@keyframes mira-abre{0%,45%{opacity:.95}100%{opacity:0}}
+@keyframes solta-f{100%{transform:translate(-58%,-58%)}}@keyframes solta-j{100%{transform:translate(58%,58%)}}
+@keyframes mira-f{0%{transform:translate(-58%,-58%);animation-timing-function:cubic-bezier(.5,0,.9,.6)}36%,100%{transform:none}}
+@keyframes mira-j{0%{transform:translate(58%,58%);animation-timing-function:cubic-bezier(.5,0,.9,.6)}36%,100%{transform:none}}
+@keyframes marca-chega{0%,72%{opacity:0;transform:scale(.7)}88%{opacity:1;transform:scale(1.14)}100%{transform:none}}
+@keyframes foto-aperta{36%{transform:scale(1.05)}100%{transform:none}}
+/* a foto que passa do pacote mostra quanto rendeu, e a conta cresce */
+.ganho{position:absolute;left:12px;bottom:12px;padding:5px 13px;border-radius:20px;background:var(--ceu);color:var(--tinta);font-weight:700;font-size:18px;opacity:0;pointer-events:none}
+.extra .ganho{animation:ganho 1.3s .3s ease-out both}.demo-pe .valor{transform-origin:0 60%}.valor.subiu{animation:subiu .5s .3s ease-out}
+@keyframes ganho{0%{opacity:0;transform:translateY(14px)}18%,72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
+@keyframes subiu{35%{transform:scale(1.14);color:#fff}}
+.sons{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:#CFE4F3;font:inherit;font-size:16px;cursor:pointer}.sons .corte,.sons.mudo .onda{display:none}.sons.mudo .corte{display:inline}
 
 .passos{padding-block:88px;display:grid;gap:44px}.passos h2{max-width:14ch}
 .passos ol{display:grid;gap:52px}.passos li{display:grid;gap:12px;align-content:start}.passos li>div{overflow:hidden;margin-bottom:12px;aspect-ratio:3/2;border-radius:24px}.passos li>div img{width:100%;height:100%;object-fit:cover}
