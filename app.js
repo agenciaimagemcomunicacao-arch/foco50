@@ -274,14 +274,22 @@ $('anual').addEventListener('click', () => { anual = true; mostrarPlanos(); });
 // A economia no cartão mensal também troca para o anual; o foco vai para a troca, porque os cartões são refeitos
 $('planos-lista').addEventListener('click', e => { if (e.target.closest('button.economia')) { anual = true; mostrarPlanos(); $('anual').focus({ preventScroll: true }); } });
 
-// Cadastro: ainda não envia nem guarda nada, só abre a criação da conta no painel de demonstração
+// Cadastro: não envia nada. O nome e o e-mail ficam só nesta aba, para a criação da conta no painel já abrir preenchida
 $('cadastro').addEventListener('submit', e => {
   e.preventDefault();
   const ok = $('estudio').value.trim() && /.+@.+\..+/.test($('email').value);
   $('aviso').className = ok ? '' : 'erro';
   $('aviso').textContent = ok ? '' : t('Preencha o nome do estúdio e um e-mail válido.');
-  if (ok) location.href = `painel/?lang=${idioma}#/criar`;
+  if (!ok) return;
+  try { sessionStorage.setItem('foco50-cadastro', JSON.stringify({ estudio: $('estudio').value.trim(), email: $('email').value.trim() })); } catch { /* sem armazenamento, a pessoa digita de novo no painel */ }
+  location.href = `painel/?lang=${idioma}#/criar`;
 });
+
+// Menu do celular: fecha ao escolher um link, ao tocar fora e no Esc
+const abrirMenu = sim => { $('menu').classList.toggle('aberto', sim); $('abre-menu').setAttribute('aria-expanded', sim); };
+$('abre-menu').addEventListener('click', () => abrirMenu(!$('menu').classList.contains('aberto')));
+document.addEventListener('click', e => { if (!e.target.closest('#menu, #abre-menu') || e.target.closest('#menu a')) abrirMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('menu').classList.contains('aberto')) { abrirMenu(false); $('abre-menu').focus(); } });
 
 // Aplica o idioma na página toda
 const aplicarIdioma = () => {
