@@ -205,12 +205,12 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   olho.observe($('calc'));
 }
 
-// Entrega personalizada: a seção inteira veste a marca do estúdio de quem visita
-const CORES = [['#7A2E3A', 'Vinho'], ['#1F4D3F', 'Verde-mata'], ['#24406E', 'Azul-marinho'], ['#A66E17', 'Mostarda'], ['#2B2B2B', 'Preto']];
+// Entrega personalizada: a prévia e a capa do vídeo começam nas cores da Foco50 e só mudam quando a pessoa escolhe; o fundo da seção não muda
+const CORES = [['#1696E8', 'Azul Foco50'], ['#7A2E3A', 'Vinho'], ['#1F4D3F', 'Verde-mata'], ['#24406E', 'Azul-marinho'], ['#A66E17', 'Mostarda'], ['#2B2B2B', 'Preto']];
 const LETRAS = [['Clássica', '"Letra Bodoni",Georgia,serif', 500], ['Delicada', '"Letra Italiana",Georgia,serif', 400], ['Marcante', '"Letra Anton",Impact,sans-serif', 400]];
 const ABERTURAS = [['Envelope', 'Toque no lacre para abrir'], ['Revelar no escuro', 'Toque no papel para revelar']];
 const entrega = { cor: 0, letra: 0, abertura: 0, nome: null, aberta: false };
-$('e-cores').innerHTML = CORES.map(([cor], i) => `<button type="button" data-cor="${i}" style="background:${cor}"></button>`).join('');
+$('e-cores').innerHTML = $('e-cores-filme').innerHTML = CORES.map(([cor], i) => `<button type="button" data-cor="${i}" style="background:${cor}"></button>`).join('');
 $('e-letras').innerHTML = LETRAS.map(([, fonte, peso], i) => `<button type="button" data-letra="${i}" style="font-family:${fonte.replace(/"/g, "'")};font-weight:${peso}"></button>`).join('');
 $('e-aberturas').innerHTML = ABERTURAS.map((a, i) => `<button type="button" data-abertura="${i}"></button>`).join('');
 const vestirEntrega = () => {
@@ -221,9 +221,12 @@ const vestirEntrega = () => {
   secao.setProperty('--peso', LETRAS[letra][2]);
   if (entrega.nome === null) $('e-nome').value = nome;
   // a inicial do lacre ignora a palavra "estúdio"
-  $('e-lacre').textContent = [...(nome.replace(/^(est[úu]dio|studio|foto)\s+/i, '') || nome)][0].toUpperCase();
+  const inicial = [...(nome.replace(/^(est[úu]dio|studio|foto)\s+/i, '') || nome)][0].toUpperCase();
+  document.querySelectorAll('.e-inicial').forEach(l => { l.textContent = inicial; });
+  $('e-capa-nome').textContent = nome;
   [['cor', cor, CORES.map(c => c[1])], ['letra', letra, LETRAS.map(l => l[0])], ['abertura', abertura, ABERTURAS.map(a => a[0])]].forEach(([tipo, atual, nomes]) =>
-    document.querySelectorAll(`[data-${tipo}]`).forEach((b, i) => {
+    document.querySelectorAll(`[data-${tipo}]`).forEach(b => {
+      const i = +b.dataset[tipo];
       b.setAttribute('aria-pressed', i === atual);
       if (tipo === 'cor') b.setAttribute('aria-label', t(nomes[i])); else b.textContent = t(nomes[i]);
     }));

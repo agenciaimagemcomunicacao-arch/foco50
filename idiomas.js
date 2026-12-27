@@ -158,6 +158,10 @@ const TRADUCOES = {
   'Vídeo de apresentação da Foco50': ['Focus50 presentation video', 'Video de presentación de Foco50'],
   'Assistir com som': ['Watch with sound', 'Ver con sonido'],
   'Narração em português, com legendas. As telas são ilustrativas.': ['Narrated in English, with subtitles. Screens are illustrative.', 'Narración en español, con subtítulos. Las pantallas son ilustrativas.'],
+  'Narração em português, com legendas. O vídeo mostra um estúdio de exemplo, com as cores dele.': ['Narrated in English, with captions. The video shows a sample studio, in its own colors.', 'Narración en español, con subtítulos. El video muestra un estudio de ejemplo, con sus colores.'],
+  'Azul Foco50': ['Focus50 blue', 'Azul Foco50'],
+  'Toque em uma cor e veja a capa mudar.': ['Tap a color and watch the cover change.', 'Toca un color y mira cómo cambia la portada.'],
+  'O cliente recebe um envelope': ['Your client gets an envelope', 'El cliente recibe un sobre'],
   'O vídeo não carregou. Recarregue a página e tente de novo.': ['The video did not load. Reload the page and try again.', 'El video no cargó. Recarga la página e inténtalo de nuevo.'],
 
   // Login e contatos
