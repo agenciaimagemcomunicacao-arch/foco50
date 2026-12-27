@@ -5,6 +5,7 @@ const TRADUCOES = {
   'Cada um marca as favoritas no próprio celular. Quando os dois querem a mesma foto, deu match. As que só um marcou voltam para o casal decidir, e algumas viram extras.': ['Each one picks favorites on their own phone. When both want the same photo, it’s a match. The ones only one of them picked go back to the couple, and some become extras.', 'Cada uno marca sus favoritas en su propio móvil. Cuando los dos quieren la misma foto, hay match. Las que solo marcó uno vuelven a la pareja, y algunas se convierten en extras.'],
   'Do envelope à lembrança de um ano, em 38 segundos': ['From the envelope to the one-year memory, in 38 seconds', 'Del sobre al recuerdo de un año, en 38 segundos'],
   'Vídeo da escolha em dupla': ['Video about choosing as a couple', 'Video de la elección en pareja'],
+  'Vídeo do plugin para o Lightroom': ['Video about the plug-in for Lightroom', 'Video del plugin para Lightroom'],
   'Vídeo da entrega personalizada': ['Video about the personalized delivery', 'Video de la entrega personalizada'],
   'Seu cliente escolhe as fotos no celular e paga as extras no Pix.': ['Your client picks photos on their phone and pays for the extras by card.', 'Tu cliente elige las fotos en el móvil y paga las extras con tarjeta.'],
   'Ir para o conteúdo': ['Skip to content', 'Ir al contenido'],
@@ -212,6 +213,17 @@ const LEGENDAS = {
     [37.6, 40.6, 'Para você, a escolha chega pronta.', 'For you, the selection arrives ready.', 'A ti te llega la selección lista.'],
     [40.8, 45.2, 'Copie a lista, filtre no Lightroom e comece a tratar.', 'Copy the list, filter in Lightroom, and start editing.', 'Copia la lista, filtra en Lightroom y empieza a editar.'],
     [45.7, 51.8, 'Foco50. Seu cliente escolhe. Você vende mais fotos.', 'Focus50. Your client picks. You sell more photos.', 'Foco50. Tu cliente elige. Tú vendes más fotos.']
+  ],
+  plugin: [
+    [0.5, 3, 'A pasta tem centenas de fotos.', 'The folder has hundreds of photos.', 'La carpeta tiene cientos de fotos.'],
+    [3.2, 5.05, 'O casal escolheu dez.', 'The couple chose ten.', 'La pareja eligió diez.'],
+    [5.25, 8.6, 'Com a Foco50, você não procura uma por uma.', 'With Focus50, you don’t hunt for them one by one.', 'Con Foco50, no las buscas una por una.'],
+    [8.75, 11.1, 'O cliente escolhe no celular.', 'Your client chooses on their phone.', 'El cliente elige en el móvil.'],
+    [11.6, 15.8, 'Você instala o plugin da Foco50, que vem em todos os planos.', 'You install the Focus50 plug-in, included in every plan.', 'Instalas el plugin de Foco50, que viene en todos los planes.'],
+    [16, 20.6, 'E, no Lightroom Classic, ele reúne as escolhidas em uma coleção.', 'And in Lightroom Classic, it gathers the chosen photos into a collection.', 'Y, en Lightroom Classic, reúne las elegidas en una colección.'],
+    [21.4, 24.5, 'As suas fotos e edições ficam como estão.', 'Your photos and edits stay as they are.', 'Tus fotos y ediciones quedan como están.'],
+    [26.2, 28.4, 'Agora é só tratar.', 'Now, just edit.', 'Ahora solo queda editar.'],
+    [30.4, 36, 'Foco50. O cliente escolhe. Você já começa a tratar.', 'Focus50. Your client chooses. You start editing.', 'Foco50. El cliente elige. Tú ya empiezas a editar.']
   ],
   dupla: [
     [0.6, 2.8, 'Quem escolhe as fotos do casamento?', 'Who chooses the wedding photos?', '¿Quién elige las fotos de la boda?'],
