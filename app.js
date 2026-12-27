@@ -58,7 +58,7 @@ $('demo-fotos').addEventListener('click', e => {
   b.querySelector('.ganho').textContent = `+ ${dinheiro(CONFIG[idioma].extra)}`;
   animar(b, ['fecha', 'abre', 'extra'], escolheu ? ['fecha', ...(extra ? ['extra'] : [])] : ['abre']);
   if (extra) animar($('demo-valor'), ['subiu'], ['subiu']);
-  comSom(() => escolheu ? batida(som.currentTime + .1, .45) : batida(som.currentTime, .4, true));
+  comSom(() => escolheu ? clique(som.currentTime + .1, .5) : clique(som.currentTime, .3, 3000));
 });
 
 // O disparo da câmera, feito aqui mesmo: o obturador fecha e abre, nos tempos da animação em style.css.
@@ -66,23 +66,25 @@ $('demo-fotos').addEventListener('click', e => {
 let som, dedo = false, espera = false, mudo = false;
 try { mudo = localStorage.getItem('foco50-mudo') === '1'; } catch { /* sem armazenamento, começa com som */ }
 const FECHA = .1, ABRE = .36;
-const batida = (quando, forca, suave) => {
-  const n = Math.round(som.sampleRate * .09), ruido = som.createBufferSource();
-  ruido.buffer = som.createBuffer(1, n, som.sampleRate);
-  ruido.buffer.getChannelData(0).forEach((_, i, onda) => { onda[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 6; });
-  // o estalo das lâminas e o corpo da câmera
-  (suave ? [['lowpass', 1100, 1.3]] : [['bandpass', 3200, 1.1], ['lowpass', 700, 1.6]]).forEach(([tipo, tom, volume]) => {
-    const filtro = som.createBiquadFilter(), ganho = som.createGain();
-    filtro.type = tipo; filtro.frequency.value = tom; ganho.gain.value = volume * forca;
-    ruido.connect(filtro).connect(ganho).connect(som.destination);
+// Clique leve e seco: dois toques agudos quase juntos, sem graves
+const clique = (quando, volume, tom = 4200) => {
+  [[0, 1], [.011, .55]].forEach(([atraso, parte]) => {
+    const n = Math.round(som.sampleRate * .012), ruido = som.createBufferSource();
+    const grave = som.createBiquadFilter(), brilho = som.createBiquadFilter(), ganho = som.createGain();
+    ruido.buffer = som.createBuffer(1, n, som.sampleRate);
+    ruido.buffer.getChannelData(0).forEach((_, k, onda) => { onda[k] = (Math.random() * 2 - 1) * (1 - k / n) ** 5; });
+    grave.type = 'highpass'; grave.frequency.value = 1500;
+    brilho.type = 'bandpass'; brilho.frequency.value = tom; brilho.Q.value = .9;
+    ganho.gain.value = volume * parte;
+    ruido.connect(grave).connect(brilho).connect(ganho).connect(som.destination);
+    ruido.start(quando + atraso);
   });
-  ruido.start(quando);
 };
 const disparar = () => {
   const foco = $('foco');
   espera = false;
   animar(foco, ['travou'], ['travou']);
-  if (!mudo && som && som.state === 'running') { batida(som.currentTime + FECHA, 1); batida(som.currentTime + ABRE, .8); }
+  if (!mudo && som && som.state === 'running') { clique(som.currentTime + FECHA, .55); clique(som.currentTime + ABRE, .28, 5200); }
   if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(12);
 };
 const ligarSom = () => {
@@ -111,7 +113,7 @@ const mudarSons = () => {
   mudo = !mudo; mostrarSons();
   try { localStorage.setItem('foco50-mudo', mudo ? '1' : '0'); } catch { /* vale só nesta visita */ }
 };
-SONS.forEach(b => b.addEventListener('click', () => { mudarSons(); comSom(() => batida(som.currentTime, .45)); }));
+SONS.forEach(b => b.addEventListener('click', () => { mudarSons(); comSom(() => clique(som.currentTime, .5)); }));
 ['pointerup', 'touchend', 'click', 'keydown'].forEach(tipo => document.addEventListener(tipo, ligarSom, { passive: true }));
 document.addEventListener('pointerdown', e => { dedo = e.pointerType !== 'mouse'; }, { passive: true });
 // Se o som não vier logo depois de soltar o dedo, o disparo sai só com o movimento
