@@ -199,7 +199,7 @@ const LEGENDAS = {
     [21.6, 26.9, 'O cliente abre no celular, sem criar senha e sem baixar aplicativo.', 'They open it on their phone, with no password and no app to install.', 'El cliente la abre en el móvil, sin contraseña y sin descargar nada.'],
     [27.1, 29.6, 'E toca nas fotos preferidas.', 'And tap their favorite photos.', 'Y toca sus fotos favoritas.'],
     [29.8, 33.9, 'Passou do pacote? A conta das extras aparece na hora.', 'Over the package? The cost of the extras shows right away.', '¿Pasó del paquete? La cuenta de las extras aparece al momento.'],
-    [34.1, 37.5, 'Ele paga no Pix, e as fotos são liberadas.', 'They pay by card, and the photos unlock.', 'Paga con tarjeta, y las fotos se liberan.'],
+    [34.1, 37.5, 'Pagou no Pix, você trata as fotos e entrega.', 'They pay, you edit the photos and deliver.', 'Paga, y tú editas las fotos y las entregas.'],
     [37.6, 40.6, 'Para você, a escolha chega pronta.', 'For you, the selection arrives ready.', 'A ti te llega la selección lista.'],
     [40.8, 45.2, 'Copie a lista, filtre no Lightroom e comece a tratar.', 'Copy the list, filter in Lightroom, and start editing.', 'Copia la lista, filtra en Lightroom y empieza a editar.'],
     [45.7, 51.8, 'Foco50. Seu cliente escolhe. Você vende mais fotos.', 'Focus50. Your client picks. You sell more photos.', 'Foco50. Tu cliente elige. Tú vendes más fotos.']
