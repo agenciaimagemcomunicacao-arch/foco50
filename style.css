@@ -191,7 +191,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .quem-lado{display:grid;gap:26px;align-content:start}.quem dl{margin:0;display:grid}.quem dl div{border-top:1.5px solid #2B4B68;padding:20px 0}.quem dt{font-weight:700;font-size:20px;color:var(--ceu)}.quem dd{margin:6px 0 0;color:#CFE4F3;max-width:34em}
 .quem ul{margin:0;padding:22px 0 0;list-style:none;border-top:1.5px solid #2B4B68;display:flex;flex-wrap:wrap;gap:18px 48px}.quem li span{display:block;font-size:16px;color:#CFE4F3}
 
-.duvidas{padding-block:80px;display:grid;gap:30px}.duvidas details{border-top:1.5px solid var(--linha)}.duvidas details:last-child{border-bottom:1.5px solid var(--linha)}
+.duvidas{padding-block:80px;display:grid;gap:30px}.duvidas details,.plugin-duvidas details{border-top:1.5px solid var(--linha)}.duvidas details:last-child,.plugin-duvidas details:last-child{border-bottom:1.5px solid var(--linha)}
 summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:20px;font-weight:600;letter-spacing:-.015em;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 summary:after{content:"";flex:none;width:12px;height:12px;border:solid var(--azul);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}details[open] summary:after{transform:translateY(3px) rotate(225deg)}
 details p{padding:0 40px 24px 0;color:var(--cinza);max-width:38em}
@@ -216,7 +216,7 @@ details p{padding:0 40px 24px 0;color:var(--cinza);max-width:38em}
 .recursos{padding-block:120px;gap:96px}.recurso{grid-template-columns:1.1fr 1fr;gap:72px}.recurso.inverso>div:first-child{order:2}.recurso.inverso{grid-template-columns:1fr 1.1fr}.celular{aspect-ratio:1.1}.celular div{inset:auto 34px 34px}.conta{padding:64px 56px;font-size:20px}.conta p{font-size:20px}.lista{padding:28px}
 .planos{padding-block:104px}
 .quem{padding-block:112px}.quem .largura{grid-template-columns:1.1fr 1fr;gap:80px}
-.duvidas{grid-template-columns:1fr 1.7fr;padding-block:112px}
+.duvidas{grid-template-columns:1fr 1.7fr;padding-block:112px}.plugin-duvidas{display:grid;grid-template-columns:1fr 1.7fr;gap:30px}
 .final .largura{grid-template-columns:1.4fr 1fr;gap:64px;padding-top:112px}.meia{display:block}#cadastro{padding:36px;margin-bottom:112px}}
 @media(min-width:1120px) and (max-width:1219px){.topo,.topo nav,.menu{gap:18px}}
 /* menu e rodapé em uma linha só quando cabem inteiros, nos três idiomas */
@@ -225,8 +225,8 @@ details p{padding:0 40px 24px 0;color:var(--cinza);max-width:38em}
 .rodape .largura{grid-template-columns:auto 1fr auto;column-gap:0;align-items:center}.rodape nav{grid-column:2/-1;justify-content:flex-end;padding-left:40px}.rodape .contatos{grid-column:1/-1}
 .nota-teste,.casa{order:1;align-self:stretch;border-top:1px solid #2B4B68;padding-top:28px}.nota-teste{grid-column:1/3;max-width:none;padding-right:60px;display:flex;align-items:flex-end}.casa{justify-self:stretch;justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-.plugin{background:#fff;padding-block:80px}.plugin .largura{display:grid;gap:40px;align-items:center}.plugin .largura>div:first-child{display:grid;gap:18px}.plugin p{font-size:20px;max-width:27em}.plugin .plugin-nota{font-size:15px!important;color:var(--cinza)}
-.ver-planos{display:inline-block;padding:6px 0;font-weight:600;text-decoration-color:var(--azul);text-decoration-thickness:3px;text-underline-offset:6px}
+.plugin{background:#fff;padding-block:80px}.plugin .largura{display:grid;gap:40px;align-items:center}.plugin .largura>div:first-child{display:grid;gap:18px}.plugin p{font-size:20px;max-width:27em}.plugin-duvidas h3{margin-bottom:18px}.plugin details p{font-size:inherit;max-width:38em}.plugin .plugin-nota{font-size:15px!important;color:var(--cinza)}
+.duvidas .ver-planos{margin-top:18px}.ver-planos{display:inline-block;padding:6px 0;font-weight:600;text-decoration-color:var(--azul);text-decoration-thickness:3px;text-underline-offset:6px}
 .plugin-filme{display:grid}.plugin .filme-nota{font-size:16px!important;color:var(--cinza);justify-self:center;text-align:center}
 @media(max-width:699px){.plugin .tela .tocar{top:80%}}
 @media(min-width:960px){.plugin{padding-block:112px}}
