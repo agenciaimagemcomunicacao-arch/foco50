@@ -268,20 +268,21 @@ const mostrarPlanos = () => {
 $('mensal').addEventListener('click', () => { anual = false; mostrarPlanos(); });
 $('anual').addEventListener('click', () => { anual = true; mostrarPlanos(); });
 
-// Cadastro: ainda não envia nem guarda nada, só abre o teste no painel de demonstração
+// Cadastro: ainda não envia nem guarda nada, só abre a criação da conta no painel de demonstração
 $('cadastro').addEventListener('submit', e => {
   e.preventDefault();
   const ok = $('estudio').value.trim() && /.+@.+\..+/.test($('email').value);
   $('aviso').className = ok ? '' : 'erro';
   $('aviso').textContent = ok ? '' : t('Preencha o nome do estúdio e um e-mail válido.');
-  if (ok) location.href = `painel/?lang=${idioma}`;
+  if (ok) location.href = `painel/?lang=${idioma}#/criar`;
 });
 
 // Aplica o idioma na página toda
 const aplicarIdioma = () => {
   document.documentElement.lang = CONFIG[idioma].html;
   $('idioma').value = idioma;
-  document.querySelectorAll('.entrar, .testar').forEach(a => { a.href = `painel/?lang=${idioma}`; });
+  document.querySelector('.entrar').href = `painel/?lang=${idioma}`;
+  document.querySelectorAll('.testar').forEach(a => { a.href = `painel/?lang=${idioma}#/criar`; });
   $('c-preco').value = CONFIG[idioma].extra;
   $('aviso').textContent = '';
   traduzirPagina(); focar(); contar(); vestirEntrega(); calcular(); mostrarPlanos(); FILMES.forEach(f => { f.legendar(); f.parar(); });
