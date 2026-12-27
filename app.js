@@ -283,6 +283,7 @@ const aplicarIdioma = () => {
   $('idioma').value = idioma;
   document.querySelector('.entrar').href = `painel/?lang=${idioma}`;
   document.querySelectorAll('.testar').forEach(a => { a.href = `painel/?lang=${idioma}#/criar`; });
+  document.querySelectorAll('.textos').forEach(a => { a.href = `${a.getAttribute('href').split('?')[0]}?lang=${idioma}`; });
   $('c-preco').value = CONFIG[idioma].extra;
   $('aviso').textContent = '';
   traduzirPagina(); focar(); contar(); vestirEntrega(); calcular(); mostrarPlanos(); FILMES.forEach(f => { f.legendar(); f.parar(); });
