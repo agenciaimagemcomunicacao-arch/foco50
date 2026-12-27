@@ -98,6 +98,7 @@ const TRADUCOES = {
   'Sem comissão nossa sobre as suas vendas. Preços e recursos de exemplo, ainda em definição.': ['We take no commission on your sales. Example prices and features, not final yet.', 'Sin comisión nuestra sobre tus ventas. Precios y funciones de ejemplo, aún por definir.'],
   'Forma de cobrança': ['Billing period', 'Forma de cobro'],
   'Mensal': ['Monthly', 'Mensual'],
+  'No anual, economize {0}': ['Save {0} with yearly', 'Con el anual, ahorra {0}'], 'Você economiza {0} no ano': ['You save {0} a year', 'Ahorras {0} al año'],
   'Anual, 2 meses grátis': ['Yearly, 2 months free', 'Anual, 2 meses gratis'],
   'O cliente precisa criar conta?': ['Does my client need an account?', '¿El cliente necesita crear una cuenta?'],
   'Não. Ele abre o link que você mandou e começa a escolher. A escolha fica salva se ele sair e voltar depois.': ['No. They open the link you sent and start picking. Their picks are saved if they leave and come back.', 'No. Abre el enlace que le enviaste y empieza a elegir. La selección queda guardada si sale y vuelve después.'],
