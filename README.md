@@ -2,4 +2,4 @@
 
 Site de apresentação da Foco50, um produto da Imagem Comunicação. Versão de teste.
 
-Endereço: https://agenciaimagemcomunicacao-arch.github.io/foco50/
+Endereço: https://foco50.com.br/
