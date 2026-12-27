@@ -1,0 +1,97 @@
+/* O que o cliente recebe: cores e letra vêm do estúdio. Vale na galeria e na prévia do painel. */
+@font-face{font-family:"Letra Bodoni";src:url(fontes/letra-bodoni.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Letra Outfit";src:url(fontes/letra-outfit.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Letra Italiana";src:url(fontes/letra-italiana.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Letra Anton";src:url(fontes/letra-anton.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Herr Von Muellerhoff";src:url(fontes/letra-assinatura.woff2) format("woff2");font-weight:400;font-display:swap}
+.entrega-tela{position:relative;overflow:hidden;container-type:size;background:var(--papel,#fff);color:var(--texto,#1b1b1b);isolation:isolate;font-weight:400}
+.entrega-tela h2,.entrega-tela h3{letter-spacing:normal}
+.entrega-tela a.b{text-decoration:none}
+.entrega-tela .respiro{height:40px}
+.entrega-tela .vazia{display:grid;place-items:center;padding:32px;text-align:center}
+.entrega-tela .depois{display:grid;gap:12px;justify-items:start;width:100%}.entrega-tela .depois label{display:grid;gap:8px;width:100%;font-weight:700}.entrega-tela .depois textarea{width:100%;padding:12px 14px;border:2px solid currentColor;border-radius:12px;background:none;color:inherit;font-weight:400}
+.entrega-tela .leve div{display:grid;gap:12px}
+.entrega-tela .filme.parado img.on{animation-play-state:paused}
+.entrega-tela .cena{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;background:var(--papel);color:var(--texto);scrollbar-width:none}
+.entrega-tela .cena::-webkit-scrollbar{display:none}
+.entrega-tela .t{font-family:var(--letra);font-weight:var(--peso);line-height:1.02;text-wrap:balance}
+.entrega-tela .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:27px;background:var(--cor);color:var(--sobre);font-weight:700}
+.entrega-tela .b.linha{background:none;color:var(--texto);box-shadow:inset 0 0 0 2px currentColor}
+.entrega-tela .selo img{max-height:44px;max-width:180px;width:auto}
+
+/* aberturas */
+.entrega-tela .abre{display:grid;color:#fff;background:#111;overflow:hidden}
+.entrega-tela .abre>.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.entrega-tela .abre .pe{position:absolute;z-index:3;inset:auto 0 0;padding:120px 24px 30px;display:grid;gap:16px;justify-items:center;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.entrega-tela .abre .t{font-size:clamp(38px,14cqw,68px)}
+.entrega-tela .pular{position:absolute;z-index:5;right:12px;top:14px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(0,0,0,.5);color:#fff;font-weight:700;font-size:15px}
+.entrega-tela .fim{display:none}.entrega-tela .aberta .fim{display:grid;gap:16px;justify-items:center;animation:chega .6s ease-out}.entrega-tela .aberta .antes,.entrega-tela .aberta .pular{display:none}
+@keyframes chega{from{opacity:0;transform:translateY(14px)}}
+.entrega-tela .anel{-webkit-appearance:none;appearance:none;width:min(320px,100%);height:58px;margin:0;border-radius:29px;cursor:grab;touch-action:pan-y;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.28) 9px 11px) #1c1c1c}
+.entrega-tela .anel::-webkit-slider-thumb{-webkit-appearance:none;width:58px;height:58px;border-radius:50%;background:#fff;border:7px solid var(--cor)}
+.entrega-tela .anel::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:#fff;border:7px solid var(--cor)}
+.entrega-tela .antes{display:grid;gap:12px;justify-items:center;width:100%;font-weight:700}
+
+/* envelope */
+.entrega-tela .envelope{background:color-mix(in srgb,var(--cor) 50%,#000)}
+.entrega-tela .env{position:absolute;left:8%;right:8%;top:50%;aspect-ratio:10/7;translate:0 -50%;padding:0;border:0;background:none;perspective:900px;transition:translate .8s ease}
+.entrega-tela .env i{position:absolute;inset:0;border-radius:8px}
+.entrega-tela .env .fundo{background:color-mix(in srgb,var(--cor) 82%,#000)}
+.entrega-tela .env .cartao{position:absolute;left:5%;right:5%;bottom:4%;height:92%;border:7px solid #fff;object-fit:cover;width:90%;transition:transform 1.1s .55s cubic-bezier(.2,.8,.2,1),height 1.1s .55s}
+.entrega-tela .env .frente{background:var(--cor);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.entrega-tela .env .aba{background:color-mix(in srgb,var(--cor) 88%,#fff);clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:top;transition:transform .6s ease-in}
+.entrega-tela .env .lacre{position:absolute;left:50%;top:60%;translate:-50% -50%;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1b1b1b;font:var(--peso) 32px/1 var(--letra);transition:opacity .25s;overflow:hidden}
+.entrega-tela .env .lacre img{width:70%;height:70%;object-fit:contain}
+.entrega-tela .aberta .env{translate:0 -34%}.entrega-tela .aberta .env .aba{transform:rotateX(180deg);z-index:-1}.entrega-tela .aberta .env .lacre{opacity:0}
+.entrega-tela .aberta .env .cartao{transform:translateY(-52%);height:125%}
+.entrega-tela .envelope .pe{background:none;padding-top:0}.entrega-tela .envelope .t{font-size:clamp(34px,12cqw,60px)}.entrega-tela .envelope .b{background:#fff;color:#1b1b1b}
+.entrega-tela .envelope.aberta .fim{animation-delay:1.2s;animation-fill-mode:backwards}
+
+/* quarto escuro */
+.entrega-tela .escuro{background:#3b0503;transition:background 1.2s 2.8s}
+.entrega-tela .escuro.aberta{background:var(--papel);color:var(--texto)}
+.entrega-tela .escuro .banho{position:absolute;left:9%;right:9%;top:9%;height:56%;background:#fff;padding:12px;rotate:-2deg;box-shadow:0 0 0 14px #240201;transition:box-shadow 1s 2.8s}
+.entrega-tela .escuro .banho img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.12) brightness(1.75)}
+.entrega-tela .escuro .banho:after{content:"";position:absolute;inset:0;background:#ff2a12;mix-blend-mode:multiply;opacity:.8;transition:opacity 1.2s 2.8s}
+.entrega-tela .escuro.aberta .banho{box-shadow:0 14px 34px rgba(0,0,0,.28)}.entrega-tela .escuro.aberta .banho:after{opacity:0}
+.entrega-tela .escuro.aberta .banho img{animation:revela 3.6s ease-in-out forwards}
+@keyframes revela{0%{filter:grayscale(1) contrast(.12) brightness(1.75)}70%{filter:grayscale(1) contrast(.95) brightness(1)}100%{filter:none}}
+.entrega-tela .escuro .pe{background:none;padding-top:0}.entrega-tela .escuro.aberta .fim{animation-delay:3.3s;animation-fill-mode:backwards}
+.entrega-tela .escuro .antes .b{background:#ff5a3d;color:#240201}
+
+/* álbum */
+.entrega-tela .capa{position:relative;height:86cqh;color:#fff}
+.entrega-tela .capa>img{width:100%;height:100%;object-fit:cover}
+.entrega-tela .capa:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.42),transparent 24%,transparent 48%,rgba(0,0,0,.72))}
+.entrega-tela .capa>div{position:absolute;z-index:1;left:24px;right:24px}
+.entrega-tela .capa .selo{top:22px;font:var(--peso) 21px/1.2 var(--letra)}.entrega-tela .capa .selo img{background:rgba(255,255,255,.92);padding:6px;border-radius:6px}
+.entrega-tela .capa .base{bottom:26px;display:grid;gap:12px;justify-items:start}.entrega-tela .capa .t{font-size:clamp(46px,17cqw,84px)}
+.entrega-tela .capa .b{margin-top:6px}
+.entrega-tela .recado{padding:52px 28px;font-size:19px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.entrega-tela .recado cite{display:block;margin-top:20px;font:normal 400 48px/1 "Herr Von Muellerhoff",cursive;padding:4px 0}
+.entrega-tela .cap{padding:0 0 44px}.entrega-tela .cap h3{font-size:34px;padding:0 28px 16px}
+.entrega-tela .grade{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.entrega-tela .grade button{position:relative;aspect-ratio:var(--r);padding:0;border:0;background:var(--sombra)}.entrega-tela .grade img{width:100%;height:100%;object-fit:cover}
+.entrega-tela .grade .larga{grid-column:1/-1}
+.entrega-tela .leve{background:var(--cor);color:var(--sobre);padding:48px 28px;display:grid;gap:12px}
+.entrega-tela .leve .t{font-size:42px;margin-bottom:6px}.entrega-tela .leve .b{padding:0 12px;background:var(--sobre);color:var(--inverso);width:100%}.entrega-tela .leve .b.linha{background:none;color:var(--sobre)}
+.entrega-tela .leve p{font-size:16px}
+.entrega-tela .bloco{padding:44px 28px 0;display:grid;gap:12px;justify-items:start}.entrega-tela .bloco .t{font-size:32px}.entrega-tela .bloco+.bloco{margin-top:0}
+.entrega-tela .parede{position:relative;width:calc(100% + 56px);margin:0 -28px;aspect-ratio:4/3;background:var(--sombra);display:grid;place-items:center}
+.entrega-tela .parede img{width:58%;aspect-ratio:3/2;object-fit:cover;border:9px solid #fff;outline:4px solid #2b2520;box-shadow:0 12px 20px rgba(0,0,0,.3)}
+.entrega-tela .estrelas{display:flex;gap:2px}.entrega-tela .estrelas button{width:46px;height:46px;padding:5px;border:0;background:none;color:var(--texto)}.entrega-tela .estrelas svg{width:100%;fill:none;stroke:currentColor;stroke-width:1.6}.entrega-tela .estrelas .on svg{fill:var(--cor)}
+.entrega-tela .fecho{padding:56px 28px 40px;display:grid;gap:8px;justify-items:start;font-size:16px}.entrega-tela .fecho .t{font-size:25px}
+.entrega-tela .feito{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:14px}.entrega-tela .feito img{width:15px}
+
+/* foto ampliada e apresentação */
+.entrega-tela .cheia{position:absolute;inset:0;z-index:6;background:#000;color:#fff}
+.entrega-tela .trilho{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.entrega-tela .trilho::-webkit-scrollbar{display:none}.entrega-tela .trilho>div{flex:0 0 100%;height:100%;padding:0;scroll-snap-align:center;scroll-snap-stop:always}.entrega-tela .trilho img{width:100%;height:100%;object-fit:contain;border-radius:0;outline:0}
+.entrega-tela .cheia .bar{position:absolute;z-index:2;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.entrega-tela .cheia .alto{top:14px}.entrega-tela .cheia .baixo{bottom:20px}
+.entrega-tela .cheia .bar button{min-width:46px;min-height:46px;padding:0 16px;border:0;border-radius:23px;background:rgba(0,0,0,.62);color:#fff;font-weight:700}
+.entrega-tela .filme img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.entrega-tela .filme img.on{opacity:1;animation:passeia 5s linear forwards}@keyframes passeia{to{transform:scale(1.09)}}
+
+@container (min-width:760px){.entrega-tela .env{left:50%;right:auto;width:min(620px,70cqw);translate:-50% -50%}.entrega-tela .aberta .env{translate:-50% -22%}.entrega-tela .leve .b{width:auto;justify-self:start;padding-inline:32px}.entrega-tela .leve div{justify-items:start}.entrega-tela .capa{height:100cqh}.entrega-tela .banho{left:50%!important;right:auto!important;width:min(760px,70cqw);margin-left:calc(min(760px,70cqw)/-2)}
+ .entrega-tela :is(.recado,.leve,.bloco,.fecho){padding-inline:max(28px,calc(50cqw - 330px))}.entrega-tela .cap h3{padding-inline:max(28px,calc(50cqw - 600px))}.entrega-tela .grade{max-width:1200px;margin-inline:auto}.entrega-tela .capa>div{left:48px;right:48px}.entrega-tela .parede{width:100%;margin:0}}

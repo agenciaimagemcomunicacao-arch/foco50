@@ -215,20 +215,6 @@ $('cadastro').addEventListener('submit', e => {
   $('aviso').textContent = t(ok ? 'Tudo certo com os dados. Esta é uma versão de teste, então nada foi enviado.' : 'Preencha o nome do estúdio e um e-mail válido.');
 });
 
-// Login: só a tela. Sem sistema por trás, nada é enviado nem guardado, e a senha some ao tentar entrar
-const avisarLogin = (texto, erro) => { $('login-aviso').className = erro ? 'erro' : ''; $('login-aviso').textContent = texto && t(texto); };
-$('entrar').addEventListener('click', () => { avisarLogin(''); $('acesso').showModal(); $('login-email').focus(); });
-$('acesso-fechar').addEventListener('click', () => $('acesso').close());
-$('login-criar').addEventListener('click', () => $('acesso').close());
-$('acesso').addEventListener('click', e => { if (e.target === $('acesso')) $('acesso').close(); });
-$('acesso').addEventListener('close', () => $('login').reset());
-$('login').addEventListener('submit', e => {
-  e.preventDefault();
-  const ok = /.+@.+\..+/.test($('login-email').value) && $('login-senha').value;
-  if (ok) $('login-senha').value = '';
-  avisarLogin(ok ? 'O acesso ainda não abriu. Nada foi enviado, e a senha já foi apagada desta tela.' : 'Preencha um e-mail válido e a senha.', !ok);
-});
-
 // Aplica o idioma na página toda
 const aplicarIdioma = () => {
   document.documentElement.lang = CONFIG[idioma].html;

@@ -115,7 +115,7 @@ const TRADUCOES = {
   'Rodapé': ['Footer', 'Pie de página'],
   'Imagem: Branding, Estratégia, Comunicação': ['Imagem: Branding, Strategy, Communication', 'Imagem: Branding, Estrategia, Comunicación'],
   'Um produto da': ['A product of', 'Un producto de'],
-  'Versão de teste. O cadastro e o login ainda não estão ligados, e galerias, clientes e preços são exemplos. Fotos: Unsplash.': ['Test version. Sign-up and login are not connected yet, and galleries, clients and prices are examples. Photos: Unsplash.', 'Versión de prueba. El registro y el acceso aún no están conectados, y las galerías, los clientes y los precios son ejemplos. Fotos: Unsplash.'],
+  'Versão de teste. O botão Entrar abre o painel em demonstração, e o que você fizer lá fica só no seu aparelho. Galerias, clientes e preços são exemplos. Fotos: Unsplash.': ['Test version. Log in opens a demo of the dashboard, in Portuguese for now, and what you do there stays on your device. Galleries, clients and prices are examples. Photos: Unsplash.', 'Versión de prueba. Entrar abre una demostración del panel, por ahora en portugués, y lo que hagas allí queda solo en tu dispositivo. Las galerías, los clientes y los precios son ejemplos. Fotos: Unsplash.'],
   // Textos montados pelo app.js
   'Casal caminhando na areia': ['Couple walking on the sand', 'Pareja caminando por la arena'],
   'Noivos abraçados': ['Newlyweds embracing', 'Novios abrazados'],
@@ -152,13 +152,6 @@ const TRADUCOES = {
 
   // Login e contatos
   'Entrar': ['Log in', 'Entrar'],
-  'Fechar': ['Close', 'Cerrar'],
-  'Entre no seu estúdio': ['Log in to your studio', 'Entra en tu estudio'],
-  'O acesso abre no lançamento. Por enquanto, nada do que você digitar é enviado ou guardado.': ['Access opens at launch. For now, nothing you type is sent or stored.', 'El acceso se abre con el lanzamiento. Por ahora, nada de lo que escribas se envía ni se guarda.'],
-  'Senha': ['Password', 'Contraseña'],
-  'Ainda não tem conta?': ['No account yet?', '¿Aún no tienes cuenta?'],
-  'Preencha um e-mail válido e a senha.': ['Enter a valid email and your password.', 'Escribe un correo válido y la contraseña.'],
-  'O acesso ainda não abriu. Nada foi enviado, e a senha já foi apagada desta tela.': ['Access is not open yet. Nothing was sent, and the password was cleared from this screen.', 'El acceso todavía no está abierto. No se envió nada y la contraseña se borró de esta pantalla.'],
   'Instagram da Imagem Comunicação': ['Imagem Comunicação on Instagram', 'Instagram de Imagem Comunicação'],
   'WhatsApp da Imagem Comunicação': ['Imagem Comunicação on WhatsApp', 'WhatsApp de Imagem Comunicação'],
   '(33) 99974-6413': ['+55 33 99974-6413', '+55 33 99974-6413'],

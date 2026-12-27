@@ -31,7 +31,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .topo nav{display:none;gap:26px}.topo nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}.topo nav a:hover{text-decoration:underline;text-underline-offset:5px}
 #idioma{min-height:46px;padding:0 12px;border:2px solid var(--tinta);border-radius:23px;background:transparent;font-weight:700;font-size:16px;cursor:pointer}#idioma option{background:#fff}
 .topo .botao{display:none;white-space:nowrap}
-.entrar{min-height:46px;padding:0 4px;border:0;background:none;font-weight:700;font-size:16px;white-space:nowrap;cursor:pointer}.entrar:hover{text-decoration:underline;text-underline-offset:5px}
+.entrar{display:inline-flex;align-items:center;text-decoration:none;min-height:46px;padding:0 4px;border:0;background:none;font-weight:700;font-size:16px;white-space:nowrap;cursor:pointer}.entrar:hover{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:699px){.topo{gap:14px}}
 
 .abertura{background:var(--ceu);padding:112px 20px 44px;display:grid;gap:44px;max-width:none;overflow:hidden}
@@ -148,16 +148,6 @@ details p{padding:0 40px 24px 0;color:var(--cinza);max-width:38em}
 #cadastro{background:#fff;color:var(--tinta);border-radius:32px;padding:28px 22px;margin-bottom:80px;align-self:center;display:grid;gap:8px}#cadastro label{font-weight:600}
 #cadastro input{width:100%;min-height:52px;margin-bottom:10px;padding:0 14px;border:2px solid #6F8799;border-radius:14px;background:#fff;font-size:17px}#aviso:empty{display:none}#aviso{font-weight:600;margin-bottom:8px}#aviso.erro{color:#A81D14}
 
-/* login: ao abrir, os dois cantos do foco se fecham em volta do formulário */
-.acesso{width:min(480px,100vw - 16px);max-width:none;max-height:100dvh;margin:auto;padding:16px;border:0;background:none;color:var(--tinta);overflow:auto;isolation:isolate}.acesso::backdrop{background:rgba(10,44,74,.72)}
-.acesso>svg{position:absolute;z-index:-1;width:120px}.acesso .tela-f{fill:#fff}.acesso .tela-j{fill:var(--ceu)}
-.acesso[open] .tela-f{animation:fecha-f .45s ease-out}.acesso[open] .tela-j{animation:fecha-j .45s ease-out}
-@keyframes fecha-f{from{transform:translate(28px,28px)}}@keyframes fecha-j{from{transform:translate(-28px,-28px)}}
-#login{position:relative;display:grid;gap:8px;padding:34px 24px 26px;border-radius:26px;background:var(--nevoa)}#login h2{font-size:clamp(26px,6vw,34px);padding-right:44px}
-#login label{font-weight:600}#login input{width:100%;min-height:52px;margin-bottom:10px;padding:0 14px;border:2px solid #6F8799;border-radius:14px;background:#fff;font-size:17px}
-.acesso-nota{margin:6px 0 14px;color:var(--cinza);font-size:16px}.acesso-conta{margin-top:10px;text-align:center;font-size:16px}.acesso-conta a{font-weight:700;text-underline-offset:4px}
-#login-aviso:empty{display:none}#login-aviso{font-weight:600;margin-bottom:8px}#login-aviso.erro{color:#A81D14}
-.fechar{position:absolute;top:18px;right:14px;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:none;cursor:pointer}.fechar:hover{background:#fff}.fechar path{stroke:currentColor;stroke-width:2.6;stroke-linecap:round;fill:none}
 
 .contatos{display:flex;flex-wrap:wrap;gap:4px 26px}.contatos a{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:#fff;font-weight:600;font-size:17px;text-decoration:none}.contatos a:hover span{text-decoration:underline;text-underline-offset:4px}.contatos svg{flex:none;fill:var(--ceu)}
 .rodape img[src*="logo-"]{width:auto;height:32px}.rodape{background:var(--tinta);color:#fff;padding-block:48px}.rodape .largura{display:grid;gap:24px}.rodape nav{display:flex;flex-wrap:wrap;gap:4px 24px}.rodape nav a{padding:10px 0;text-decoration:none}.rodape nav button{padding:10px 0;border:0;background:none;cursor:pointer}.rodape p{font-size:15px;color:#BFD3E2}.nota-teste{max-width:44em;border-top:1px solid #2B4B68;padding-top:24px}
