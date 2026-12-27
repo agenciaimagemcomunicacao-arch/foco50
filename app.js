@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 
 // Idioma: o do link (?lang=en), o último escolhido ou o do navegador
 const CONFIG = {
-  pt: { html: 'pt-BR', formato: 'pt-BR', moeda: 'BRL', extra: 25, planos: [0, 39, 69, 119] },
+  pt: { html: 'pt-BR', formato: 'pt-BR', moeda: 'BRL', extra: 25, planos: [0, 39, 69, 109] },
   en: { html: 'en', formato: 'en-US', moeda: 'USD', extra: 10, planos: [0, 9, 17, 29] },
   es: { html: 'es', formato: 'es-US', moeda: 'USD', extra: 10, planos: [0, 9, 17, 29] }
 };
@@ -195,13 +195,16 @@ $('entrega').addEventListener('click', e => {
 $('lista').innerHTML = [['23', 1], ['49', 0], ['17', 1], ['50', 1], ['40', 0], ['44', 1]].map((f, i) => `<figure><div class="foto ${f[1] ? 'sim' : 'nao'}"><img src="img/${f[0]}.jpg" alt="" loading="lazy"><i></i></div>IMG_0${401 + i * 11}</figure>`).join('');
 
 // Planos (valores de exemplo)
-const PLANOS = [['Grátis', '2 GB', '3 projetos ativos', 'Extras no Pix', 'Entrega com a sua marca'], ['Solo', '50 GB', 'Projetos sem limite', 'Pix e cartão', 'Entrega com a sua marca'], ['Estúdio', '200 GB', 'Projetos sem limite', 'Pix, cartão e 3 pessoas', 'Sua marca, álbum e quadro, mensagem de um ano'], ['Volume', '500 GB', 'Projetos sem limite', 'Pix, cartão e 10 pessoas', 'Sua marca, álbum e quadro, mensagem de um ano']];
+// Os mesmos do painel (sistema/servidor/regras.js no repositório photoselect): nome, espaço, trabalhos que cabem, pedidos de álbum e mensagem de um ano
+const PLANOS = [['Grátis', 2, 0, false], ['Essencial', 30, 23, false], ['Profissional', 120, 92, true], ['Estúdio', 400, 307, true]];
 let anual = false;
 const mostrarPlanos = () => {
   $('mensal').setAttribute('aria-pressed', !anual); $('anual').setAttribute('aria-pressed', anual);
-  $('planos-lista').innerHTML = PLANOS.map(([nome, espaco, projetos, pagamento, entrega], i) => {
-    const mes = CONFIG[idioma].planos[i], nota = !mes ? 'Sem cartão de crédito' : anual ? 'Cobrado uma vez por ano' : 'Cobrado todo mês';
-    return `<div class="plano"><h3>${t(nome)}</h3><p class="preco">${dinheiro(anual ? Math.round(mes * .8) : mes)}${mes ? ` <small>${t('por mês')}</small>` : ''}</p><p class="nota">${t(nota)}</p><p><strong>${espaco}</strong> ${t('de espaço')}<br>${t(projetos)}<br>${t(pagamento)}<br>${t(entrega)}</p><a href="#criar-conta">${t('Escolher')} ${t(nome)}</a></div>`;
+  $('planos-lista').innerHTML = PLANOS.map(([nome, gb, guarda, completo], i) => {
+    const mes = CONFIG[idioma].planos[i], ano = mes * 10; // o anual cobra 10 meses e vale 12
+    const nota = !mes ? t('Sem cartão de crédito') : anual ? t('Sai por {0} ao mês').replace('{0}', dinheiro(ano / 12)) : t('Sem fidelidade');
+    const linhas = [guarda ? t('Guarda cerca de {0} trabalhos').replace('{0}', guarda) : '', t(mes ? 'Trabalhos sem limite' : '3 trabalhos por vez'), t('Entrega com a sua marca'), ...(completo ? [t('Pedido de álbum e quadro'), t('Mensagem de um ano')] : [])].filter(Boolean);
+    return `<div class="plano"><h3>${t(nome)}</h3><p class="preco">${dinheiro(anual ? ano : mes)}${mes ? ` <small>${t(anual ? 'por ano' : 'por mês')}</small>` : ''}</p><p class="nota">${nota}</p><p><strong>${gb} GB</strong> ${t('de espaço')}<br>${linhas.join('<br>')}</p><a href="#criar-conta">${t('Escolher')} ${t(nome)}</a></div>`;
   }).join('');
 };
 $('mensal').addEventListener('click', () => { anual = false; mostrarPlanos(); });
