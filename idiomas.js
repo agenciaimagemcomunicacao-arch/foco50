@@ -37,6 +37,7 @@ const TRADUCOES = {
   'Ele abre o link e marca as preferidas. Não precisa criar senha nem baixar aplicativo.': ['They open the link and tap their favorites. No password, no app to install.', 'Abre el enlace y marca sus favoritas. Sin contraseña y sin descargar nada.'],
   'Convidados dançando na festa': ['Guests dancing at the party', 'Invitados bailando en la fiesta'],
   'O Pix cai, você entrega': ['They pay, you deliver', 'Paga y tú entregas'],
+  'Baixar a versão de teste para Windows': ['Download the test version for Windows', 'Descargar la versión de prueba para Windows'],
   'Em breve': ['Coming soon', 'Próximamente'],
   'As fotos escolhidas, juntas no Lightroom.': ['The chosen photos, together in Lightroom.', 'Las fotos elegidas, juntas en Lightroom.'],
   'O plugin da Foco50 reúne em uma coleção as fotos que o cliente escolheu. Você não procura uma por uma e já começa a tratar.': ['The Focus50 plug-in gathers the photos your client chose into a collection. No hunting for them one by one: you go straight to editing.', 'El plugin de Foco50 reúne en una colección las fotos que eligió el cliente. No las buscas una por una y empiezas a editar.'],

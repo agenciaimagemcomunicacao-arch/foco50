@@ -398,6 +398,7 @@ const aplicarIdioma = () => {
   document.documentElement.lang = CONFIG[idioma].html;
   $('idioma').value = idioma;
   document.querySelector('.entrar').href = `painel/?lang=${idioma}`;
+  document.querySelector('.baixar-plugin').href = `painel/?lang=${idioma}#/lightroom`;
   document.querySelectorAll('.testar').forEach(a => { a.href = `painel/?lang=${idioma}#/criar`; });
   document.querySelectorAll('.textos').forEach(a => { a.href = `${a.getAttribute('href').split('?')[0]}?lang=${idioma}`; });
   $('c-preco').value = CONFIG[idioma].extra;
