@@ -64,7 +64,8 @@ $('demo-fotos').addEventListener('click', e => {
 // O disparo da câmera, feito aqui mesmo: o obturador fecha e abre, nos tempos da animação em style.css.
 // O navegador só libera som depois de um toque
 let som, dedo = false, espera = false, mudo = false;
-try { mudo = localStorage.getItem('foco50-mudo') === '1'; } catch { /* sem armazenamento, começa com som */ }
+// a chave antiga, foco50-mudo, guardava toques dos primeiros testes e não vale mais
+try { mudo = localStorage.getItem('foco50-sem-som') === '1'; localStorage.removeItem('foco50-mudo'); } catch { /* sem armazenamento, começa com som */ }
 const FECHA = .1, ABRE = .36;
 // Clique leve e seco: dois toques agudos quase juntos, sem graves
 const clique = (quando, volume, tom = 4200) => {
@@ -110,7 +111,7 @@ const mostrarSons = () => {
 };
 const mudarSons = () => {
   mudo = !mudo; mostrarSons();
-  try { localStorage.setItem('foco50-mudo', mudo ? '1' : '0'); } catch { /* vale só nesta visita */ }
+  try { localStorage.setItem('foco50-sem-som', mudo ? '1' : '0'); } catch { /* vale só nesta visita */ }
 };
 SONS.forEach(b => b.addEventListener('click', () => { mudarSons(); comSom(() => clique(som.currentTime, .5)); }));
 ['pointerup', 'touchend', 'click', 'keydown'].forEach(tipo => document.addEventListener(tipo, ligarSom, { passive: true }));
@@ -152,8 +153,15 @@ const fechar = () => {
 };
 const somDaVinheta = ligado => {
   cena.muted = !ligado;
-  $('vinheta-som').classList.toggle('mudo', !ligado);
+  // enquanto só falta o toque, o ícone pulsa em vez de aparecer cortado, porque ninguém desligou o som
+  $('vinheta-som').classList.toggle('mudo', !ligado && mudo);
+  $('vinheta-som').classList.toggle('espera', !ligado && !mudo);
   $('vinheta-som').setAttribute('aria-label', t(ligado ? 'Desligar o som' : 'Ligar o som'));
+};
+const ouvir = () => {
+  if (saindo() || !cena.muted || mudo) return;
+  somDaVinheta(true);
+  cena.play().catch(() => { if (!saindo()) { somDaVinheta(false); cena.play().catch(fechar); } });
 };
 // Se nem muda ela puder tocar, como no modo de pouca bateria, o site abre direto
 const tocarVinheta = () => {
@@ -175,9 +183,13 @@ cena.addEventListener('error', fechar);
 $('vinheta-pular').addEventListener('click', fechar);
 vinheta.addEventListener('click', e => {
   if (e.target === $('vinheta-pular')) return;
-  if (e.target.closest('#vinheta-som')) { const ligar = cena.muted; if (mudo === ligar) mudarSons(); somDaVinheta(ligar); }
-  else { if (cena.muted && !mudo) somDaVinheta(true); $('vinheta-pular').focus({ preventScroll: true }); }
+  if (e.target.closest('#vinheta-som')) { const ligar = cena.muted; if (mudo === ligar) mudarSons(); if (ligar) ouvir(); else somDaVinheta(false); }
+  else { ouvir(); $('vinheta-pular').focus({ preventScroll: true }); }
 });
+// Um deslize ou uma tecla também contam, se o navegador aceitar o gesto. Sem o aceite, tirar do mudo pararia a cena
+['touchend', 'pointerup', 'keydown'].forEach(tipo => vinheta.addEventListener(tipo, e => {
+  if (!e.target.closest('button') && navigator.userActivation?.isActive) ouvir();
+}, { passive: true }));
 $('rever').addEventListener('click', () => { volta = $('rever'); abrir(); });
 vinheta.addEventListener('keydown', e => {
   if (e.key === 'Escape') fechar();
