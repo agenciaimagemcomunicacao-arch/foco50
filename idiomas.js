@@ -149,8 +149,7 @@ const TRADUCOES = {
 
   // Abertura e vídeo
   'Abertura da Foco50': ['Focus50 opening', 'Apertura de Foco50'],
-  'Assistir à vinheta': ['Watch the opening', 'Ver la apertura'],
-  'Toque para ouvir': ['Tap for sound', 'Toca para oír'],
+  'Desligar o som': ['Sound off', 'Desactivar sonido'],
   'Ligar o som': ['Sound on', 'Activar sonido'],
   'Entrar no site': ['Enter the site', 'Entrar al sitio'],
   'Rever a abertura': ['Replay the opening', 'Ver la apertura otra vez'],

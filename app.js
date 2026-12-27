@@ -100,9 +100,8 @@ const comSom = fn => {
   if (som && som.state === 'running') fn(); else if (som) som.resume().then(fn, () => {});
 };
 // Os sons começam ligados; quem desliga, em qualquer um dos dois botões, fica com a escolha guardada no aparelho
-const SONS = [...document.querySelectorAll('.sons')];
+const SONS = [...document.querySelectorAll('.sons:not(#vinheta-som)')];
 const mostrarSons = () => {
-  $('vinheta-som').textContent = t(mudo ? 'Ligar o som' : 'Toque para ouvir');
   SONS.forEach(b => {
     const texto = t(mudo ? 'Sons desligados' : 'Sons ligados'), rotulo = b.querySelector('span');
     b.classList.toggle('mudo', mudo);
@@ -139,52 +138,53 @@ const focar = () => {
 };
 $('anel').addEventListener('input', focar);
 
-// Vinheta de abertura: começa sem som, porque o navegador só libera som depois de um toque
+// Vinheta de abertura: abre sozinha e tenta sair com som. Onde o navegador só libera som depois de um toque,
+// como no iPhone, ela começa muda e o primeiro toque em qualquer parte liga o som, sem voltar ao início
 const vinheta = $('vinheta'), cena = $('vinheta-video'), raiz = document.documentElement;
 let volta;
 // Cada idioma tem os seus vídeos; o português não leva sufixo
 const versao = () => idioma === 'pt' ? '' : `-${idioma}`;
+const saindo = () => !raiz.classList.contains('abrindo') || vinheta.classList.contains('saindo');
 const fechar = () => {
-  if (!raiz.classList.contains('abrindo') || vinheta.classList.contains('saindo')) return;
+  if (saindo()) return;
   vinheta.classList.add('saindo'); cena.pause();
   setTimeout(() => { raiz.classList.remove('abrindo'); vinheta.classList.remove('saindo'); if (volta) volta.focus(); }, 450);
 };
-const tocarVinheta = comSom => {
-  cena.muted = !comSom; $('vinheta-som').hidden = comSom; $('vinheta-tocar').hidden = true;
-  $('vinheta-pular').focus({ preventScroll: true });
-  cena.play().catch(convidar);
+const somDaVinheta = ligado => {
+  cena.muted = !ligado;
+  $('vinheta-som').classList.toggle('mudo', !ligado);
+  $('vinheta-som').setAttribute('aria-label', t(ligado ? 'Desligar o som' : 'Ligar o som'));
 };
-// Se o navegador não deixar tocar sozinho, a cena fica parada com um botão para assistir
-const convidar = () => {
-  if (vinheta.classList.contains('saindo')) return;
-  $('vinheta-som').hidden = true; $('vinheta-tocar').hidden = false;
+// Se nem muda ela puder tocar, como no modo de pouca bateria, o site abre direto
+const tocarVinheta = () => {
+  if (saindo()) return;
+  somDaVinheta(!mudo);
+  cena.play().catch(() => { if (!saindo()) { somDaVinheta(false); cena.play().catch(fechar); } });
 };
-const abrir = comSom => {
+const abrir = () => {
   raiz.classList.add('abrindo');
   const arquivo = `video/abertura${matchMedia('(orientation: portrait)').matches ? '-vertical' : ''}`;
   cena.poster = `${arquivo}.jpg`; cena.src = `${arquivo}${versao()}.mp4`;
-  if (comSom) tocarVinheta(true);
-  else if (matchMedia('(prefers-reduced-motion: reduce)').matches) convidar();
-  else if (document.hidden) document.addEventListener('visibilitychange', () => tocarVinheta(false), { once: true });
-  else tocarVinheta(false);
+  $('vinheta-pular').focus({ preventScroll: true });
+  if (!volta && matchMedia('(prefers-reduced-motion: reduce)').matches) fechar();
+  else if (document.hidden) document.addEventListener('visibilitychange', tocarVinheta, { once: true });
+  else tocarVinheta();
 };
 cena.addEventListener('ended', fechar);
 cena.addEventListener('error', fechar);
 $('vinheta-pular').addEventListener('click', fechar);
-// Um toque em qualquer parte da abertura liga o som e recomeça a cena, menos para quem desligou os sons do site
 vinheta.addEventListener('click', e => {
-  if (e.target === $('vinheta-pular') || vinheta.classList.contains('saindo')) return;
-  if (e.target === $('vinheta-som') && mudo) mudarSons();
-  if (!$('vinheta-tocar').hidden) tocarVinheta(!mudo);
-  else if (cena.muted && !mudo) { cena.currentTime = 0; tocarVinheta(true); }
+  if (e.target === $('vinheta-pular')) return;
+  if (e.target.closest('#vinheta-som')) { const ligar = cena.muted; if (mudo === ligar) mudarSons(); somDaVinheta(ligar); }
+  else { if (cena.muted && !mudo) somDaVinheta(true); $('vinheta-pular').focus({ preventScroll: true }); }
 });
-$('rever').addEventListener('click', () => { volta = $('rever'); abrir(!mudo); });
+$('rever').addEventListener('click', () => { volta = $('rever'); abrir(); });
 vinheta.addEventListener('keydown', e => {
   if (e.key === 'Escape') fechar();
   // o foco fica dentro da abertura enquanto ela toca
-  if (e.key === 'Tab') { e.preventDefault(); const outro = [$('vinheta-tocar'), $('vinheta-som')].find(b => !b.hidden); (document.activeElement === $('vinheta-pular') && outro || $('vinheta-pular')).focus(); }
+  if (e.key === 'Tab') { e.preventDefault(); const outro = document.activeElement === $('vinheta-pular') ? $('vinheta-som') : $('vinheta-pular'); outro.focus(); }
 });
-abrir(false);
+abrir();
 
 // Vídeos: vertical no celular, horizontal nas telas maiores
 const larga = matchMedia('(min-width: 700px)');
