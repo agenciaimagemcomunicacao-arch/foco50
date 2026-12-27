@@ -50,9 +50,18 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .canto-f{transform:translate(calc(-66px*var(--falta)),calc(-14px*var(--falta)))}.canto-j{transform:translate(calc(44px*var(--falta)),calc(8px*var(--falta)))}
 .canto-j{transition:fill .18s}.pronto .canto-j{fill:var(--ceu)}
 .foco label{font-weight:700;font-size:18px;margin-top:8px}
-#anel{-webkit-appearance:none;appearance:none;width:100%;max-width:420px;height:56px;margin:0;border-radius:28px;cursor:grab;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.4) 9px 11px) var(--tinta)}
-#anel::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:56px;border-radius:50%;background:#fff;border:6px solid var(--tinta)}
-#anel::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:#fff;border:6px solid var(--tinta)}
+#anel{-webkit-appearance:none;appearance:none;width:100%;max-width:420px;height:56px;margin:0;border-radius:28px;cursor:grab;touch-action:pan-y;box-shadow:inset 0 0 0 4px var(--tinta);
+  /* as ranhuras, depois a cor que acende até o dedo, sempre mais clara perto do foco */
+  background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.4) 9px 11px),linear-gradient(90deg,transparent var(--ate),var(--tinta) var(--ate)),linear-gradient(90deg,#0B4F8A,var(--azul) 62%,#6CC6FF);--ate:calc(28px + (100% - 56px)*(1 - var(--falta)))}
+#anel:active{cursor:grabbing}
+#anel::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:56px;border-radius:50%;background:#fff;border:6px solid var(--tinta);transition:background .18s,box-shadow .18s}
+.pronto #anel::-webkit-slider-thumb{background:var(--azul);box-shadow:inset 0 0 0 5px #fff}
+#anel::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:#fff;border:6px solid var(--tinta);transition:background .18s,box-shadow .18s}
+.pronto #anel::-moz-range-thumb{background:var(--azul);box-shadow:inset 0 0 0 5px #fff}
+/* o clique do foco travado: o quadro aperta e o anel pisca uma vez */
+.travou .visor svg{animation:travar .32s cubic-bezier(.2,.9,.3,1)}.travou #anel{animation:piscar .32s ease-out}
+@keyframes travar{0%{transform:scale(1.07)}45%{transform:scale(.985)}100%{transform:none}}
+@keyframes piscar{0%{filter:brightness(1.7);transform:scale(1.025)}100%{filter:none;transform:none}}
 
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}.ver-video{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:6px;text-decoration-thickness:2px}
 

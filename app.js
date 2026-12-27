@@ -52,13 +52,43 @@ $('demo-fotos').addEventListener('click', e => {
   contar();
 });
 
-// Foco manual: girar o anel deixa a foto nítida e fecha o quadro no casal
+// O clique do foco: um estalo curto, feito aqui mesmo. O navegador só libera som depois de um toque
+let som, estaloEspera = false;
+const ligarSom = () => {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  som = som || new Audio();
+  const tocarEspera = () => { if (estaloEspera) { estaloEspera = false; estalar(); } };
+  if (som.state === 'running') tocarEspera(); else som.resume().then(tocarEspera, () => {});
+};
+const estalar = () => {
+  if (!som || som.state !== 'running') { estaloEspera = true; return; }
+  [[0, 2600, 1], [.055, 3800, .7]].forEach(([atraso, tom, volume]) => {
+    const quando = som.currentTime + atraso, n = Math.round(som.sampleRate * .03);
+    const ruido = som.createBufferSource(), filtro = som.createBiquadFilter(), ganho = som.createGain();
+    ruido.buffer = som.createBuffer(1, n, som.sampleRate);
+    ruido.buffer.getChannelData(0).forEach((_, i, onda) => { onda[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 4; });
+    filtro.type = 'bandpass'; filtro.frequency.value = tom; filtro.Q.value = 1.4; ganho.gain.value = volume;
+    ruido.connect(filtro).connect(ganho).connect(som.destination); ruido.start(quando);
+  });
+};
+['pointerup', 'touchend', 'click', 'keydown'].forEach(tipo => document.addEventListener(tipo, () => {
+  if (!som || som.state !== 'running' || estaloEspera) ligarSom();
+}, { passive: true }));
+
+// Foco manual: girar o anel acende a cor, deixa a foto nítida e fecha o quadro no casal
+let travado = false;
 const focar = () => {
   const falta = 1 - $('anel').value / 100, pronto = falta < .04;
   $('foco').style.setProperty('--falta', pronto ? 0 : falta);
   $('foco').classList.toggle('pronto', pronto);
   const texto = t(pronto ? 'Em foco. É esta.' : 'Gire o anel até a foto entrar em foco');
   if ($('foco-texto').textContent !== texto) $('foco-texto').textContent = texto;
+  // Um clique por foco: só arma de novo quando a foto sai bem do foco, para não repetir se a mão tremer
+  if (pronto && !travado) {
+    travado = true; $('foco').classList.add('travou'); estalar();
+    if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(12);
+  } else if (falta > .15) { travado = estaloEspera = false; $('foco').classList.remove('travou'); }
 };
 $('anel').addEventListener('input', focar);
 
@@ -152,14 +182,13 @@ $('calc').addEventListener('submit', e => e.preventDefault());
 // A linha inteira é o controle: o mouse muda só de passar, o dedo muda ao deslizar ou tocar.
 // O iPhone só arrasta o controle nativo pela bolinha, por isso o valor vem da posição na linha.
 let mostrando = 0; // demonstração em andamento
-document.querySelectorAll('.regua').forEach(regua => {
-  const campo = regua.querySelector('input'), BOLINHA = 30;
+const arrastavel = (regua, campo, BOLINHA, mudou) => {
   let x = 0, y = 0, apertou = false, desliza = false;
   const levar = e => {
     cancelAnimationFrame(mostrando);
     const r = campo.getBoundingClientRect(), parte = Math.min(1, Math.max(0, (e.clientX - r.left - BOLINHA / 2) / (r.width - BOLINHA)));
     campo.value = +campo.min + parte * (campo.max - campo.min); // o navegador arredonda para o passo
-    regua.classList.add('mexendo'); calcular();
+    regua.classList.add('mexendo'); mudou();
   };
   const soltar = () => { apertou = desliza = false; regua.classList.remove('mexendo'); };
   const marcar = e => { x = e.clientX; y = e.clientY; };
@@ -186,7 +215,9 @@ document.querySelectorAll('.regua').forEach(regua => {
   });
   regua.addEventListener('pointercancel', soltar);
   regua.addEventListener('pointerleave', () => { if (!apertou) soltar(); });
-});
+};
+document.querySelectorAll('.regua').forEach(regua => arrastavel(regua, regua.querySelector('input'), 30, () => calcular()));
+arrastavel($('anel'), $('anel'), 56, focar);
 
 // Na primeira vez que a calculadora aparece, as linhas correm sozinhas até o exemplo e mostram que se mexem
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
