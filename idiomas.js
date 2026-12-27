@@ -114,7 +114,7 @@ const TRADUCOES = {
   'Rodapé': ['Footer', 'Pie de página'],
   'Imagem: Branding, Estratégia, Comunicação': ['Imagem: Branding, Strategy, Communication', 'Imagem: Branding, Estrategia, Comunicación'],
   'Um produto da': ['A product of', 'Un producto de'],
-  'Versão de teste. O botão Entrar abre o painel em demonstração, e o que você fizer lá fica só no seu aparelho. Galerias, clientes e preços são exemplos. Fotos: Unsplash.': ['Test version. Log in opens a demo of the dashboard, and what you do there stays on your device. Galleries, clients and prices are examples. Photos: Unsplash.', 'Versión de prueba. Entrar abre una demostración del panel, y lo que hagas allí queda solo en tu dispositivo. Las galerías, los clientes y los precios son ejemplos. Fotos: Unsplash.'],
+  'Versão de teste. O botão Entrar abre o painel em demonstração, e o que você fizer lá fica só no seu aparelho. Galerias, clientes e preços são exemplos.': ['Test version. Log in opens a demo of the dashboard, and what you do there stays on your device. Galleries, clients and prices are examples.', 'Versión de prueba. Entrar abre una demostración del panel, y lo que hagas allí queda solo en tu dispositivo. Las galerías, los clientes y los precios son ejemplos.'],
   // Textos montados pelo app.js
   'Casal caminhando na areia': ['Couple walking on the sand', 'Pareja caminando por la arena'],
   'Noivos abraçados': ['Newlyweds embracing', 'Novios abrazados'],
