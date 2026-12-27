@@ -64,19 +64,19 @@ $('demo-fotos').addEventListener('click', e => {
 // O disparo da câmera, feito aqui mesmo: o obturador fecha e abre, nos tempos da animação em style.css.
 // O navegador só libera som depois de um toque
 let som, dedo = false, espera = false, mudo = false;
-// a chave antiga, foco50-mudo, guardava toques dos primeiros testes e não vale mais
-try { mudo = localStorage.getItem('foco50-sem-som') === '1'; localStorage.removeItem('foco50-mudo'); } catch { /* sem armazenamento, começa com som */ }
+// só os botões de som da página guardam a escolha; as chaves antigas guardavam também toques na abertura e não valem mais
+try { mudo = localStorage.getItem('foco50-sons') === 'nao'; ['foco50-mudo', 'foco50-sem-som'].forEach(k => localStorage.removeItem(k)); } catch { /* sem armazenamento, começa com som */ }
 const FECHA = .1, ABRE = .36;
-// Clique leve e seco: dois toques agudos quase juntos, sem graves
+// Clique leve e seco: dois toques agudos quase juntos, sem graves. O volume precisa vencer o alto-falante do celular
 const clique = (quando, volume, tom = 4200) => {
   [[0, 1], [.011, .55]].forEach(([atraso, parte]) => {
-    const n = Math.round(som.sampleRate * .012), ruido = som.createBufferSource();
+    const n = Math.round(som.sampleRate * .024), ruido = som.createBufferSource();
     const grave = som.createBiquadFilter(), brilho = som.createBiquadFilter(), ganho = som.createGain();
     ruido.buffer = som.createBuffer(1, n, som.sampleRate);
     ruido.buffer.getChannelData(0).forEach((_, k, onda) => { onda[k] = (Math.random() * 2 - 1) * (1 - k / n) ** 5; });
     grave.type = 'highpass'; grave.frequency.value = 1500;
     brilho.type = 'bandpass'; brilho.frequency.value = tom; brilho.Q.value = .9;
-    ganho.gain.value = volume * parte;
+    ganho.gain.value = volume * parte * 1.9;
     ruido.connect(grave).connect(brilho).connect(ganho).connect(som.destination);
     ruido.start(quando + atraso);
   });
@@ -88,10 +88,17 @@ const disparar = () => {
   if (!mudo && som && som.state === 'running') { clique(som.currentTime + FECHA, .55); clique(som.currentTime + ABRE, .28, 5200); }
   if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(12);
 };
+let relogio = { em: 0 };
 const ligarSom = () => {
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) return;
+  // No iPhone o áudio pode dizer que está ligado e ter parado: se o relógio dele não andou desde o último toque, começa outro
+  const agora = performance.now();
+  if (som && som.state === 'running' && agora - relogio.em > 400) {
+    if (som === relogio.som && som.currentTime === relogio.tempo) { som.close().catch(() => {}); som = null; }
+  }
   som = som || new Audio();
+  if (som !== relogio.som || agora - relogio.em > 400) relogio = { som, tempo: som.state === 'running' ? som.currentTime : -1, em: agora };
   if (som.state !== 'running') som.resume().then(() => { if (espera) disparar(); }, () => {});
 };
 // Som de um toque: se o navegador ainda está liberando o áudio, sai assim que ele libera
@@ -109,11 +116,11 @@ const mostrarSons = () => {
     if (rotulo) rotulo.textContent = texto; else { b.setAttribute('aria-label', texto); b.title = texto; }
   });
 };
-const mudarSons = () => {
+const mudarSons = guardar => {
   mudo = !mudo; mostrarSons();
-  try { localStorage.setItem('foco50-sem-som', mudo ? '1' : '0'); } catch { /* vale só nesta visita */ }
+  try { if (guardar || !mudo) localStorage.setItem('foco50-sons', mudo ? 'nao' : 'sim'); } catch { /* vale só nesta visita */ }
 };
-SONS.forEach(b => b.addEventListener('click', () => { mudarSons(); comSom(() => clique(som.currentTime, .5)); }));
+SONS.forEach(b => b.addEventListener('click', () => { mudarSons(true); comSom(() => clique(som.currentTime, .5)); }));
 ['pointerup', 'touchend', 'click', 'keydown'].forEach(tipo => document.addEventListener(tipo, ligarSom, { passive: true }));
 document.addEventListener('pointerdown', e => { dedo = e.pointerType !== 'mouse'; }, { passive: true });
 // Se o som não vier logo depois de soltar o dedo, o disparo sai só com o movimento
@@ -142,7 +149,9 @@ $('anel').addEventListener('input', focar);
 // Vinheta de abertura: abre sozinha e tenta sair com som. Onde o navegador só libera som depois de um toque,
 // como no iPhone, ela começa muda e o primeiro toque em qualquer parte liga o som, sem voltar ao início
 const vinheta = $('vinheta'), cena = $('vinheta-video'), raiz = document.documentElement;
-let volta;
+let volta, recusa = '';
+// O iPhone nunca deixa começar com som: lá a cena já começa muda, sem a tentativa recusada
+const iphone = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 // Cada idioma tem os seus vídeos; o português não leva sufixo
 const versao = () => idioma === 'pt' ? '' : `-${idioma}`;
 const saindo = () => !raiz.classList.contains('abrindo') || vinheta.classList.contains('saindo');
@@ -158,15 +167,17 @@ const somDaVinheta = ligado => {
   $('vinheta-som').classList.toggle('espera', !ligado && !mudo);
   $('vinheta-som').setAttribute('aria-label', t(ligado ? 'Desligar o som' : 'Ligar o som'));
 };
+// Só no clique, o toque completo: é o gesto em que o iPhone libera som. Se ele recusar, o próximo toque tenta de novo
 const ouvir = () => {
   if (saindo() || !cena.muted || mudo) return;
   somDaVinheta(true);
-  cena.play().catch(() => { if (!saindo()) { somDaVinheta(false); cena.play().catch(fechar); } });
+  cena.play().catch(erro => {
+    recusa = erro.name; if (!saindo()) { somDaVinheta(false); cena.play().catch(fechar); } });
 };
 // Se nem muda ela puder tocar, como no modo de pouca bateria, o site abre direto
 const tocarVinheta = () => {
   if (saindo()) return;
-  somDaVinheta(!mudo);
+  somDaVinheta(!mudo && !(iphone && !volta));
   cena.play().catch(() => { if (!saindo()) { somDaVinheta(false); cena.play().catch(fechar); } });
 };
 const abrir = () => {
@@ -186,10 +197,6 @@ vinheta.addEventListener('click', e => {
   if (e.target.closest('#vinheta-som')) { const ligar = cena.muted; if (mudo === ligar) mudarSons(); if (ligar) ouvir(); else somDaVinheta(false); }
   else { ouvir(); $('vinheta-pular').focus({ preventScroll: true }); }
 });
-// Um deslize ou uma tecla também contam, se o navegador aceitar o gesto. Sem o aceite, tirar do mudo pararia a cena
-['touchend', 'pointerup', 'keydown'].forEach(tipo => vinheta.addEventListener(tipo, e => {
-  if (!e.target.closest('button') && navigator.userActivation?.isActive) ouvir();
-}, { passive: true }));
 $('rever').addEventListener('click', () => { volta = $('rever'); abrir(); });
 vinheta.addEventListener('keydown', e => {
   if (e.key === 'Escape') fechar();
@@ -399,4 +406,17 @@ const aplicarIdioma = () => {
 };
 $('idioma').addEventListener('change', e => { idioma = e.target.value; guardar(idioma); aplicarIdioma(); });
 aplicarIdioma();
+
+// Conferência do som no aparelho: aparece só com ?som=1 no endereço
+if (new URLSearchParams(location.search).get('som') === '1') {
+  const quadro = document.createElement('div'), linhas = document.createElement('pre'), teste = document.createElement('button');
+  quadro.className = 'ver-som'; teste.textContent = 'Testar clique'; quadro.append(linhas, teste); document.body.append(quadro);
+  let ultimo = 'nenhum';
+  ['pointerup', 'touchend', 'click'].forEach(tipo => document.addEventListener(tipo, () => { ultimo = tipo; }, true));
+  teste.addEventListener('click', e => { e.stopPropagation(); ligarSom(); som.resume().then(() => { clique(som.currentTime + .02, 1); clique(som.currentTime + .4, 1); }); });
+  setInterval(() => {
+    linhas.textContent = [`sons: ${mudo ? 'desligados pela pessoa' : 'ligados'}`, `audio: ${som ? `${som.state} ${som.currentTime.toFixed(1)}s` : 'sem toque ainda'}`,
+      `abertura: ${cena.muted ? 'muda' : 'com som'}, ${cena.paused ? 'parada' : 'tocando'}, volume ${cena.volume}`, `recusa: ${recusa || 'nenhuma'}`, `gesto: ${ultimo}`].join('\n');
+  }, 300);
+}
 }

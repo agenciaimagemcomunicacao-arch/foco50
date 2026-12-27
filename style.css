@@ -223,3 +223,4 @@ details p{padding:0 40px 24px 0;color:var(--cinza);max-width:38em}
 .rodape .largura{grid-template-columns:auto 1fr auto;column-gap:0;align-items:center}.rodape nav{grid-column:2/-1;justify-content:flex-end;padding-left:40px}.rodape .contatos{grid-column:1/-1}
 .nota-teste,.casa{order:1;align-self:stretch;border-top:1px solid #2B4B68;padding-top:28px}.nota-teste{grid-column:1/3;max-width:none;padding-right:60px;display:flex;align-items:flex-end}.casa{justify-self:stretch;justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+.ver-som{position:fixed;left:8px;top:8px;z-index:9999;padding:10px;background:#000c;color:#fff;font-size:12px;border-radius:8px;pointer-events:none}.ver-som pre{margin:0 0 8px;font:inherit;white-space:pre-wrap}.ver-som button{pointer-events:auto;padding:10px 14px;background:#fff;color:#000;border:0;border-radius:6px}
