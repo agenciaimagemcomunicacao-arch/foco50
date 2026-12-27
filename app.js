@@ -396,7 +396,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('menu').
 // Aplica o idioma na página toda
 const aplicarIdioma = () => {
   document.documentElement.lang = CONFIG[idioma].html;
-  $('idioma').value = idioma;
+  $('idioma').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === idioma));
   document.querySelector('.entrar').href = `painel/?lang=${idioma}`;
   document.querySelectorAll('.testar').forEach(a => { a.href = `painel/?lang=${idioma}#/criar`; });
   document.querySelectorAll('.textos').forEach(a => { a.href = `${a.getAttribute('href').split('?')[0]}?lang=${idioma}`; });
@@ -404,7 +404,7 @@ const aplicarIdioma = () => {
   $('aviso').textContent = '';
   traduzirPagina(); mostrarSons(); focar(); contar(); vestirEntrega(); calcular(); mostrarPlanos(); FILMES.forEach(f => { f.legendar(); f.parar(); });
 };
-$('idioma').addEventListener('change', e => { idioma = e.target.value; guardar(idioma); aplicarIdioma(); });
+$('idioma').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; idioma = b.dataset.lang; guardar(idioma); aplicarIdioma(); });
 aplicarIdioma();
 
 // Conferência do som no aparelho: aparece só com ?som=1 no endereço

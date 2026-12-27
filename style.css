@@ -29,17 +29,18 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .topo{position:absolute;z-index:2;inset:0 0 auto;max-width:1280px;margin-inline:auto;padding:18px 20px;display:flex;align-items:center;gap:26px}
 .topo .logo{margin-right:auto;padding:6px 0}.topo .logo img{width:auto;height:28px}
 .topo nav,.menu{display:flex;align-items:center;gap:26px}.topo nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}.topo nav a:hover{text-decoration:underline;text-underline-offset:5px}
-#idioma{min-height:46px;padding:0 12px;border:2px solid var(--tinta);border-radius:23px;background:transparent;font-weight:700;font-size:16px;cursor:pointer}#idioma option{background:#fff}
+.idioma{flex:none;display:flex;height:46px;padding:3px;border:2px solid var(--tinta);border-radius:23px}.idioma button{min-width:38px;padding:0 6px;border:0;border-radius:18px;background:none;color:var(--tinta);font:700 15px/1 "Rethink Sans",Arial,sans-serif;cursor:pointer}.idioma [aria-pressed=true]{background:var(--tinta);color:#fff}
 .topo .botao{white-space:nowrap}
 .abre-menu{display:none;flex:none;width:46px;height:46px;padding:0;border:2px solid var(--tinta);border-radius:23px;background:none;place-items:center;cursor:pointer}.abre-menu svg{stroke:var(--tinta);stroke-width:2.5;stroke-linecap:round}.abre-menu path{transition:transform .2s;transform-origin:center}
 .abre-menu[aria-expanded=true] path:first-child{transform:translateY(4px) rotate(45deg)}.abre-menu[aria-expanded=true] path:last-child{transform:translateY(-4px) rotate(-45deg)}
 .entrar{display:inline-flex;align-items:center;text-decoration:none;min-height:46px;padding:0 4px;border:0;background:none;font-weight:700;font-size:16px;white-space:nowrap;cursor:pointer}.entrar:hover{text-decoration:underline;text-underline-offset:5px}
-/* abaixo de 1120px os links, o idioma e o Entrar ficam no menu; o teste grátis continua à vista */
+/* abaixo de 1120px os links e o Entrar ficam no menu; o idioma continua à vista, e o teste grátis sai do topo no celular, porque já está logo abaixo */
 @media(max-width:1119px){
 .topo{gap:12px}.abre-menu{display:grid}
 .menu{display:none;position:absolute;top:calc(100% - 6px);right:20px;left:20px;max-width:420px;margin-left:auto;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:12px 24px 22px;border-radius:26px;background:#fff}.menu.aberto{display:flex}
 .topo nav{flex:1 0 100%;flex-direction:column;align-items:stretch;gap:0}.topo nav a{padding:13px 0;border-bottom:1px solid var(--linha);font-size:19px}.entrar{font-size:19px;padding:0 10px}}
-@media(max-width:379px){.topo{gap:8px}.topo .logo img{height:22px}.topo .botao{padding:0 14px}}
+@media(max-width:599px){.topo .botao{display:none}}
+@media(max-width:379px){.topo{gap:8px}.topo .logo img{height:22px}.idioma button{min-width:clamp(28px,15vw - 20px,38px);padding:0 3px;font-size:14px}}
 
 .abertura{background:var(--ceu);padding:112px 20px 44px;display:grid;gap:44px;max-width:none;overflow:hidden}
 .fala{display:grid;justify-items:start;gap:22px}.fala h1{font-size:clamp(34px,5.1vw,70px);line-height:1.02}.fala p{font-size:20px;max-width:27em}
@@ -217,9 +218,10 @@ details p{padding:0 40px 24px 0;color:var(--cinza);max-width:38em}
 .quem{padding-block:112px}.quem .largura{grid-template-columns:1.1fr 1fr;gap:80px}
 .duvidas{grid-template-columns:1fr 1.7fr;padding-block:112px}
 .final .largura{grid-template-columns:1.4fr 1fr;gap:64px;padding-top:112px}.meia{display:block}#cadastro{padding:36px;margin-bottom:112px}}
+@media(min-width:1120px) and (max-width:1219px){.topo,.topo nav,.menu{gap:18px}}
 /* menu e rodapé em uma linha só quando cabem inteiros, nos três idiomas */
 @media(min-width:1120px){
-.topo .logo img{height:34px}
+.topo .logo img{height:34px}.topo nav a{white-space:nowrap}
 .rodape .largura{grid-template-columns:auto 1fr auto;column-gap:0;align-items:center}.rodape nav{grid-column:2/-1;justify-content:flex-end;padding-left:40px}.rodape .contatos{grid-column:1/-1}
 .nota-teste,.casa{order:1;align-self:stretch;border-top:1px solid #2B4B68;padding-top:28px}.nota-teste{grid-column:1/3;max-width:none;padding-right:60px;display:flex;align-items:flex-end}.casa{justify-self:stretch;justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
