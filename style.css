@@ -167,7 +167,7 @@ details p{padding:0 40px 24px 0;color:var(--cinza);max-width:38em}
 #cadastro input{width:100%;min-height:52px;margin-bottom:10px;padding:0 14px;border:2px solid #6F8799;border-radius:14px;background:#fff;font-size:17px}#aviso:empty{display:none}#aviso{font-weight:600;margin-bottom:8px}#aviso.erro{color:#A81D14}.aceite{margin-top:6px;font-size:16px;color:var(--cinza)}.aceite a{color:var(--tinta);text-underline-offset:4px}
 
 
-.contatos{display:flex;flex-wrap:wrap;gap:4px 26px}.contatos a{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:#fff;font-weight:600;font-size:17px;text-decoration:none}.contatos a:hover span{text-decoration:underline;text-underline-offset:4px}.contatos svg{flex:none;fill:var(--ceu)}
+.contatos{display:flex;flex-wrap:wrap;gap:4px 26px}.contatos a{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:#fff;font-weight:600;font-size:17px;text-decoration:none}.contatos a:hover span{text-decoration:underline;text-underline-offset:4px}.contatos svg{flex:none;fill:var(--ceu)}.contatos .mail{font-size:clamp(15px,4vw,17px)}
 .rodape img[src*="logo-"]{width:auto;height:32px}.rodape{background:var(--tinta);color:#fff;padding-block:48px}.rodape .largura{display:grid;gap:24px}.rodape nav{display:flex;flex-wrap:wrap;gap:4px 24px}.rodape nav a{padding:10px 0;text-decoration:none}.rodape nav button{padding:10px 0;border:0;background:none;cursor:pointer}.rodape p{font-size:15px;color:#BFD3E2}.nota-teste{max-width:44em;border-top:1px solid #2B4B68;padding-top:24px}
 /* a frase assenta na linha da base do logo */
 .casa{display:flex;align-items:baseline;justify-self:start;gap:10px;white-space:nowrap}.casa span{line-height:1}.casa img{width:116px;height:auto}
