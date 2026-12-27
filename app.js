@@ -97,12 +97,18 @@ const comSom = fn => {
   ligarSom();
   if (som && som.state === 'running') fn(); else if (som) som.resume().then(fn, () => {});
 };
-const mostrarSons = () => { $('sons').classList.toggle('mudo', mudo); $('sons-texto').textContent = t(mudo ? 'Sons desligados' : 'Sons ligados'); };
-$('sons').addEventListener('click', () => {
+// Os sons começam ligados; quem desliga, em qualquer um dos dois botões, fica com a escolha guardada no aparelho
+const SONS = [...document.querySelectorAll('.sons')];
+const mostrarSons = () => SONS.forEach(b => {
+  const texto = t(mudo ? 'Sons desligados' : 'Sons ligados'), rotulo = b.querySelector('span');
+  b.classList.toggle('mudo', mudo);
+  if (rotulo) rotulo.textContent = texto; else { b.setAttribute('aria-label', texto); b.title = texto; }
+});
+SONS.forEach(b => b.addEventListener('click', () => {
   mudo = !mudo; mostrarSons();
   try { localStorage.setItem('foco50-mudo', mudo ? '1' : '0'); } catch { /* vale só nesta visita */ }
   comSom(() => batida(som.currentTime, .45));
-});
+}));
 ['pointerup', 'touchend', 'click', 'keydown'].forEach(tipo => document.addEventListener(tipo, ligarSom, { passive: true }));
 document.addEventListener('pointerdown', e => { dedo = e.pointerType !== 'mouse'; }, { passive: true });
 // Se o som não vier logo depois de soltar o dedo, o disparo sai só com o movimento

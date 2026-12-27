@@ -43,7 +43,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 
 .abertura{background:var(--ceu);padding:112px 20px 44px;display:grid;gap:44px;max-width:none;overflow:hidden}
 .fala{display:grid;justify-items:start;gap:22px}.fala h1{font-size:clamp(34px,5.1vw,70px);line-height:1.02}.fala p{font-size:20px;max-width:27em}
-.foco{--falta:1;display:grid;gap:10px;justify-items:center;width:100%;max-width:560px;margin-inline:auto}
+.foco{--falta:1;position:relative;display:grid;gap:10px;justify-items:center;width:100%;max-width:560px;margin-inline:auto}
 .visor{width:100%;aspect-ratio:56/50;position:relative;border-radius:32px;overflow:hidden}
 .visor img{width:100%;height:100%;object-fit:cover;object-position:58% 40%;filter:blur(calc(9px*var(--falta)));transform:scale(1.06)}
 .visor svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff}
@@ -123,7 +123,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .extra .ganho{animation:ganho 1.3s .3s ease-out both}.demo-pe .valor{transform-origin:0 60%}.valor.subiu{animation:subiu .5s .3s ease-out}
 @keyframes ganho{0%{opacity:0;transform:translateY(14px)}18%,72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
 @keyframes subiu{35%{transform:scale(1.14);color:#fff}}
-.sons{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:#CFE4F3;font:inherit;font-size:16px;cursor:pointer}.sons .corte,.sons.mudo .onda{display:none}.sons.mudo .corte{display:inline}
+.sons{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:#CFE4F3;font:inherit;font-size:16px;cursor:pointer}.sons-foto{position:absolute;right:14px;top:14px;width:48px;height:48px;justify-content:center;border-radius:50%;background:rgba(10,44,74,.72);color:#fff}.sons .corte,.sons.mudo .onda{display:none}.sons.mudo .corte{display:inline}
 
 .passos{padding-block:88px;display:grid;gap:44px}.passos h2{max-width:14ch}
 .passos ol{display:grid;gap:52px}.passos li{display:grid;gap:12px;align-content:start}.passos li>div{overflow:hidden;margin-bottom:12px;aspect-ratio:3/2;border-radius:24px}.passos li>div img{width:100%;height:100%;object-fit:cover}
