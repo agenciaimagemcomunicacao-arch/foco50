@@ -45,3 +45,4 @@ dialog{color:var(--tinta);border:0;padding:0}dialog::backdrop{background:rgba(10
 @keyframes sobe{from{transform:translateY(20px);opacity:0}}
 .demo{padding:8px 16px;background:var(--tinta);color:#fff;font-size:15px;line-height:1.35;text-align:center}.demo a{font-weight:700;text-underline-offset:4px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}}
+.chave-escrita{display:inline-block;max-width:100%;overflow-wrap:anywhere}
