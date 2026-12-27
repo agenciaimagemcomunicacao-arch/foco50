@@ -99,16 +99,19 @@ const comSom = fn => {
 };
 // Os sons começam ligados; quem desliga, em qualquer um dos dois botões, fica com a escolha guardada no aparelho
 const SONS = [...document.querySelectorAll('.sons')];
-const mostrarSons = () => SONS.forEach(b => {
-  const texto = t(mudo ? 'Sons desligados' : 'Sons ligados'), rotulo = b.querySelector('span');
-  b.classList.toggle('mudo', mudo);
-  if (rotulo) rotulo.textContent = texto; else { b.setAttribute('aria-label', texto); b.title = texto; }
-});
-SONS.forEach(b => b.addEventListener('click', () => {
+const mostrarSons = () => {
+  $('vinheta-som').textContent = t(mudo ? 'Ligar o som' : 'Toque para ouvir');
+  SONS.forEach(b => {
+    const texto = t(mudo ? 'Sons desligados' : 'Sons ligados'), rotulo = b.querySelector('span');
+    b.classList.toggle('mudo', mudo);
+    if (rotulo) rotulo.textContent = texto; else { b.setAttribute('aria-label', texto); b.title = texto; }
+  });
+};
+const mudarSons = () => {
   mudo = !mudo; mostrarSons();
   try { localStorage.setItem('foco50-mudo', mudo ? '1' : '0'); } catch { /* vale só nesta visita */ }
-  comSom(() => batida(som.currentTime, .45));
-}));
+};
+SONS.forEach(b => b.addEventListener('click', () => { mudarSons(); comSom(() => batida(som.currentTime, .45)); }));
 ['pointerup', 'touchend', 'click', 'keydown'].forEach(tipo => document.addEventListener(tipo, ligarSom, { passive: true }));
 document.addEventListener('pointerdown', e => { dedo = e.pointerType !== 'mouse'; }, { passive: true });
 // Se o som não vier logo depois de soltar o dedo, o disparo sai só com o movimento
@@ -166,9 +169,14 @@ const abrir = comSom => {
 cena.addEventListener('ended', fechar);
 cena.addEventListener('error', fechar);
 $('vinheta-pular').addEventListener('click', fechar);
-$('vinheta-tocar').addEventListener('click', () => tocarVinheta(true));
-$('vinheta-som').addEventListener('click', () => { cena.currentTime = 0; cena.muted = false; $('vinheta-som').hidden = true; $('vinheta-pular').focus(); });
-$('rever').addEventListener('click', () => { volta = $('rever'); abrir(true); });
+// Um toque em qualquer parte da abertura liga o som e recomeça a cena, menos para quem desligou os sons do site
+vinheta.addEventListener('click', e => {
+  if (e.target === $('vinheta-pular') || vinheta.classList.contains('saindo')) return;
+  if (e.target === $('vinheta-som') && mudo) mudarSons();
+  if (!$('vinheta-tocar').hidden) tocarVinheta(!mudo);
+  else if (cena.muted && !mudo) { cena.currentTime = 0; tocarVinheta(true); }
+});
+$('rever').addEventListener('click', () => { volta = $('rever'); abrir(!mudo); });
 vinheta.addEventListener('keydown', e => {
   if (e.key === 'Escape') fechar();
   // o foco fica dentro da abertura enquanto ela toca
