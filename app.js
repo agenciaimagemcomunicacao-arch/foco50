@@ -367,7 +367,7 @@ const mostrarPlanos = () => {
     const mes = CONFIG[idioma].planos[i], ano = mes * 10; // o anual cobra 10 meses e vale 12
     const poupa = dinheiro(mes * 12 - ano), nota = anual ? t('Sai por {0} ao mês').replace('{0}', dinheiro(ano / 12)) : t('Sem fidelidade');
     const economia = anual ? `<p class="economia">${t('Você economiza {0} no ano').replace('{0}', poupa)}</p>` : `<button type="button" class="economia">${t('No anual, economize {0}').replace('{0}', poupa)}</button>`;
-    const linhas = [t('Guarda cerca de {0} trabalhos').replace('{0}', guarda), t('Trabalhos sem limite'), t('Entrega com a sua marca'), ...(completo ? [t('Pedido de álbum e quadro'), t('Mensagem de um ano')] : [])];
+    const linhas = [t('Guarda cerca de {0} trabalhos').replace('{0}', guarda), t('Trabalhos sem limite'), t('Entrega com a sua marca'), `${t('Plugin para o Lightroom Classic')} <span class="breve">${t('Em breve')}</span>`, ...(completo ? [t('Pedido de álbum e quadro'), t('Mensagem de um ano')] : [])];
     return `<div class="plano"><h3>${t(nome)}</h3><p class="preco">${dinheiro(anual ? ano : mes)} <small>${t(anual ? 'por ano' : 'por mês')}</small></p><p class="nota">${nota}</p>${economia}<p><strong>${gb} GB</strong> ${t('de espaço')}<br>${linhas.join('<br>')}</p><a href="painel/?lang=${idioma}#/plano/${ENDERECOS[i]}/${anual ? 'ano' : 'mes'}">${t('Escolher')} ${t(nome)}</a></div>`;
   }).join('');
 };
