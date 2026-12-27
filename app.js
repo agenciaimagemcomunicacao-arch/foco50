@@ -52,28 +52,41 @@ $('demo-fotos').addEventListener('click', e => {
   contar();
 });
 
-// O clique do foco: um estalo curto, feito aqui mesmo. O navegador só libera som depois de um toque
-let som, estaloEspera = false;
+// O disparo da câmera, feito aqui mesmo: o obturador fecha e abre, nos tempos da animação em style.css.
+// O navegador só libera som depois de um toque
+let som, dedo = false, espera = false;
+const FECHA = .1, ABRE = .36;
+const batida = (quando, forca) => {
+  const n = Math.round(som.sampleRate * .09), ruido = som.createBufferSource();
+  ruido.buffer = som.createBuffer(1, n, som.sampleRate);
+  ruido.buffer.getChannelData(0).forEach((_, i, onda) => { onda[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 6; });
+  // o estalo das lâminas e o corpo da câmera
+  [['bandpass', 3200, 1.1], ['lowpass', 700, 1.6]].forEach(([tipo, tom, volume]) => {
+    const filtro = som.createBiquadFilter(), ganho = som.createGain();
+    filtro.type = tipo; filtro.frequency.value = tom; ganho.gain.value = volume * forca;
+    ruido.connect(filtro).connect(ganho).connect(som.destination);
+  });
+  ruido.start(quando);
+};
+const disparar = () => {
+  const foco = $('foco');
+  espera = false;
+  foco.classList.remove('travou'); void foco.offsetWidth; foco.classList.add('travou');
+  if (som && som.state === 'running') { batida(som.currentTime + FECHA, 1); batida(som.currentTime + ABRE, .8); }
+  if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(12);
+};
 const ligarSom = () => {
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) return;
   som = som || new Audio();
-  const tocarEspera = () => { if (estaloEspera) { estaloEspera = false; estalar(); } };
-  if (som.state === 'running') tocarEspera(); else som.resume().then(tocarEspera, () => {});
+  if (som.state !== 'running') som.resume().then(() => { if (espera) disparar(); }, () => {});
 };
-const estalar = () => {
-  if (!som || som.state !== 'running') { estaloEspera = true; return; }
-  [[0, 2600, 1], [.055, 3800, .7]].forEach(([atraso, tom, volume]) => {
-    const quando = som.currentTime + atraso, n = Math.round(som.sampleRate * .03);
-    const ruido = som.createBufferSource(), filtro = som.createBiquadFilter(), ganho = som.createGain();
-    ruido.buffer = som.createBuffer(1, n, som.sampleRate);
-    ruido.buffer.getChannelData(0).forEach((_, i, onda) => { onda[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 4; });
-    filtro.type = 'bandpass'; filtro.frequency.value = tom; filtro.Q.value = 1.4; ganho.gain.value = volume;
-    ruido.connect(filtro).connect(ganho).connect(som.destination); ruido.start(quando);
-  });
-};
-['pointerup', 'touchend', 'click', 'keydown'].forEach(tipo => document.addEventListener(tipo, () => {
-  if (!som || som.state !== 'running' || estaloEspera) ligarSom();
+['pointerup', 'touchend', 'click', 'keydown'].forEach(tipo => document.addEventListener(tipo, ligarSom, { passive: true }));
+document.addEventListener('pointerdown', e => { dedo = e.pointerType !== 'mouse'; }, { passive: true });
+// Se o som não vier logo depois de soltar o dedo, o disparo sai só com o movimento
+['pointerup', 'pointercancel'].forEach(tipo => document.addEventListener(tipo, () => {
+  dedo = false;
+  setTimeout(() => { if (espera) disparar(); }, 250);
 }, { passive: true }));
 
 // Foco manual: girar o anel acende a cor, deixa a foto nítida e fecha o quadro no casal
@@ -84,11 +97,12 @@ const focar = () => {
   $('foco').classList.toggle('pronto', pronto);
   const texto = t(pronto ? 'Em foco. É esta.' : 'Gire o anel até a foto entrar em foco');
   if ($('foco-texto').textContent !== texto) $('foco-texto').textContent = texto;
-  // Um clique por foco: só arma de novo quando a foto sai bem do foco, para não repetir se a mão tremer
+  // Um disparo por foco: só arma de novo quando a foto sai bem do foco, para não repetir se a mão tremer
   if (pronto && !travado) {
-    travado = true; $('foco').classList.add('travou'); estalar();
-    if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(12);
-  } else if (falta > .15) { travado = estaloEspera = false; $('foco').classList.remove('travou'); }
+    travado = true;
+    // No primeiro toque da visita o som ainda está preso: o disparo espera o dedo soltar para sair com som
+    if (dedo && (!som || som.state !== 'running')) espera = true; else disparar();
+  } else if (falta > .15) { travado = espera = false; $('foco').classList.remove('travou'); }
 };
 $('anel').addEventListener('input', focar);
 

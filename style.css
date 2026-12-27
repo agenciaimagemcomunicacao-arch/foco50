@@ -58,10 +58,15 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .pronto #anel::-webkit-slider-thumb{background:var(--azul);box-shadow:inset 0 0 0 5px #fff}
 #anel::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:#fff;border:6px solid var(--tinta);transition:background .18s,box-shadow .18s}
 .pronto #anel::-moz-range-thumb{background:var(--azul);box-shadow:inset 0 0 0 5px #fff}
-/* o clique do foco travado: o quadro aperta e o anel pisca uma vez */
-.travou .visor svg{animation:travar .32s cubic-bezier(.2,.9,.3,1)}.travou #anel{animation:piscar .32s ease-out}
-@keyframes travar{0%{transform:scale(1.07)}45%{transform:scale(.985)}100%{transform:none}}
-@keyframes piscar{0%{filter:brightness(1.7);transform:scale(1.025)}100%{filter:none;transform:none}}
+/* o disparo: o obturador fecha, o quadro em F vira a marca no centro e tudo reabre na foto nítida. Os sons em app.js seguem estes tempos */
+.obturador{visibility:hidden}.pala{transform:translateY(390px)}
+.travou .obturador{animation:girar .62s linear}.travou .pala{animation:pala .62s linear}
+.travou .canto-f{animation:marca-f .62s linear}.travou .canto-j{animation:marca-j .62s linear}.travou #anel{animation:piscar .62s ease-out}
+@keyframes girar{0%{visibility:visible;transform:rotate(-50deg);animation-timing-function:ease-in}20%,58%{transform:none;animation-timing-function:ease-out}100%{visibility:visible;transform:rotate(50deg)}}
+@keyframes pala{0%{transform:translateY(390px);animation-timing-function:ease-in}20%,58%{transform:none;animation-timing-function:ease-in-out}100%{transform:translateY(390px)}}
+@keyframes marca-f{0%{transform:none;animation-timing-function:ease-in}20%,58%{transform:translate(103px,131px);animation-timing-function:ease-in-out}100%{transform:none}}
+@keyframes marca-j{0%{transform:none;animation-timing-function:ease-in}20%,58%{transform:translate(-135px,-141px);animation-timing-function:ease-in-out}100%{transform:none}}
+@keyframes piscar{0%,20%{filter:none}30%{filter:brightness(1.5)}100%{filter:none}}
 
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}.ver-video{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:6px;text-decoration-thickness:2px}
 
