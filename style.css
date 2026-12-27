@@ -130,6 +130,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 
 .planos{background:var(--nevoa);padding-block:80px}.planos-topo{display:grid;gap:22px;margin-bottom:34px}.planos-topo p{margin-top:12px;color:var(--cinza)}
 .troca{display:inline-flex;justify-self:start;padding:4px;border-radius:27px;background:var(--linha)}.troca button{min-height:46px;padding:0 18px;border:0;border-radius:23px;background:none;font-weight:600;font-size:16px;cursor:pointer}.troca button[aria-pressed=true]{background:#fff}
+.teste{background:var(--tinta);color:#fff;border-radius:32px;padding:28px 24px;margin-bottom:34px;display:grid;gap:22px}.teste h3{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.05em;line-height:1.08}.teste p{margin-top:12px;font-size:18px;max-width:34em}.teste a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;background:var(--ceu);color:var(--tinta);font-weight:600;text-decoration:none;white-space:nowrap}.teste a:hover{background:#fff}
 .planos-lista{display:grid}.plano{padding:24px 0;border-top:2px solid var(--tinta);display:grid;gap:10px;grid-template-rows:auto auto auto 1fr auto}
 .plano .preco{font-family:Unbounded,Arial,sans-serif;font-size:36px;font-weight:700;letter-spacing:-.05em;line-height:1.1}.plano .preco small{font-family:"Rethink Sans",Arial,sans-serif;font-size:17px;font-weight:400;letter-spacing:0}.plano .nota{font-size:15px;color:var(--cinza)}
 .plano a{margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:25px;background:#fff;box-shadow:inset 0 0 0 2px var(--tinta);font-weight:600;text-decoration:none}.plano a:hover{background:var(--ceu)}
@@ -155,14 +156,14 @@ details p{padding:0 40px 24px 0;color:var(--cinza);max-width:38em}
 /* a frase assenta na linha da base do logo */
 .casa{display:flex;align-items:baseline;justify-self:start;gap:10px;white-space:nowrap}.casa span{line-height:1}.casa img{width:116px;height:auto}
 
-@media(min-width:700px){.topo .botao{display:inline-flex}.demo-fotos{grid-template-columns:repeat(3,1fr)}.passos ol{grid-template-columns:repeat(3,1fr);gap:28px}.passos li>div{margin-bottom:16px}.planos-lista{grid-template-columns:repeat(2,1fr);gap:0 24px}.planos-topo{grid-template-columns:1fr auto;align-items:end}}
+@media(min-width:700px){.topo .botao{display:inline-flex}.demo-fotos{grid-template-columns:repeat(3,1fr)}.passos ol{grid-template-columns:repeat(3,1fr);gap:28px}.passos li>div{margin-bottom:16px}.planos-lista{grid-template-columns:repeat(3,1fr);gap:0 24px}.teste{grid-template-columns:1fr auto;align-items:center;gap:40px;padding:40px}.planos-topo{grid-template-columns:1fr auto;align-items:end}}
 @media(min-width:960px){
 .abertura{padding:128px max(20px,calc((100vw - 1240px)/2)) 72px;grid-template-columns:1.05fr 1fr;align-items:center;gap:56px;min-height:min(860px,100vh)}
 .prova{padding-block:112px}.prova .largura{grid-template-columns:1fr 1.45fr;gap:64px}
 .passos{padding-block:120px;gap:60px}
 .calc{padding-block:104px}.calc .largura{grid-template-columns:1.35fr 1fr;gap:56px}.calc-campos{padding:36px 34px}
 .recursos{padding-block:120px;gap:96px}.recurso{grid-template-columns:1.1fr 1fr;gap:72px}.recurso.inverso>div:first-child{order:2}.recurso.inverso{grid-template-columns:1fr 1.1fr}.celular{aspect-ratio:1.1}.celular div{inset:auto 34px 34px}.conta{padding:64px 56px;font-size:20px}.conta p{font-size:20px}.lista{padding:28px}
-.planos-lista{grid-template-columns:repeat(4,1fr)}.planos{padding-block:104px}
+.planos{padding-block:104px}
 .quem{padding-block:112px}.quem .largura{grid-template-columns:1.1fr 1fr;gap:80px}
 .duvidas{grid-template-columns:1fr 1.7fr;padding-block:112px}
 .final .largura{grid-template-columns:1.4fr 1fr;gap:64px;padding-top:112px}.meia{display:block}#cadastro{padding:36px;margin-bottom:112px}}

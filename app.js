@@ -3,9 +3,9 @@ const $ = id => document.getElementById(id);
 
 // Idioma: o do link (?lang=en), o último escolhido ou o do navegador
 const CONFIG = {
-  pt: { html: 'pt-BR', formato: 'pt-BR', moeda: 'BRL', extra: 25, planos: [0, 39, 69, 109] },
-  en: { html: 'en', formato: 'en-US', moeda: 'USD', extra: 10, planos: [0, 9, 17, 29] },
-  es: { html: 'es', formato: 'es-US', moeda: 'USD', extra: 10, planos: [0, 9, 17, 29] }
+  pt: { html: 'pt-BR', formato: 'pt-BR', moeda: 'BRL', extra: 25, planos: [39, 69, 109] },
+  en: { html: 'en', formato: 'en-US', moeda: 'USD', extra: 10, planos: [9, 17, 29] },
+  es: { html: 'es', formato: 'es-US', moeda: 'USD', extra: 10, planos: [9, 17, 29] }
 };
 const guardado = () => { try { return localStorage.getItem('idioma'); } catch { return null; } };
 const guardar = v => { try { localStorage.setItem('idioma', v); } catch { /* sem armazenamento, vale só nesta visita */ } };
@@ -252,35 +252,36 @@ $('lista').innerHTML = [['23', 1], ['49', 0], ['17', 1], ['50', 1], ['40', 0], [
 
 // Planos (valores de exemplo)
 // Os mesmos do painel (sistema/servidor/regras.js no repositório photoselect): nome, espaço, trabalhos que cabem, pedidos de álbum e mensagem de um ano
-const PLANOS = [['Grátis', 2, 0, false], ['Essencial', 30, 23, false], ['Profissional', 120, 92, true], ['Estúdio', 400, 307, true]];
+const PLANOS = [['Essencial', 30, 23, false], ['Profissional', 120, 92, true], ['Estúdio', 400, 307, true]];
 let anual = false;
-// Plano pago abre o pagamento dele no painel; o Grátis abre o painel
-const ENDERECOS = ['', 'essencial', 'profissional', 'estudio'];
+// O botão de cada plano abre o pagamento dele no painel
+const ENDERECOS = ['essencial', 'profissional', 'estudio'];
 const mostrarPlanos = () => {
   $('mensal').setAttribute('aria-pressed', !anual); $('anual').setAttribute('aria-pressed', anual);
   $('planos-lista').innerHTML = PLANOS.map(([nome, gb, guarda, completo], i) => {
     const mes = CONFIG[idioma].planos[i], ano = mes * 10; // o anual cobra 10 meses e vale 12
-    const nota = !mes ? t('Sem cartão de crédito') : anual ? t('Sai por {0} ao mês').replace('{0}', dinheiro(ano / 12)) : t('Sem fidelidade');
-    const linhas = [guarda ? t('Guarda cerca de {0} trabalhos').replace('{0}', guarda) : '', t(mes ? 'Trabalhos sem limite' : '3 trabalhos por vez'), t('Entrega com a sua marca'), ...(completo ? [t('Pedido de álbum e quadro'), t('Mensagem de um ano')] : [])].filter(Boolean);
-    return `<div class="plano"><h3>${t(nome)}</h3><p class="preco">${dinheiro(anual ? ano : mes)}${mes ? ` <small>${t(anual ? 'por ano' : 'por mês')}</small>` : ''}</p><p class="nota">${nota}</p><p><strong>${gb} GB</strong> ${t('de espaço')}<br>${linhas.join('<br>')}</p><a href="painel/?lang=${idioma}${mes ? `#/plano/${ENDERECOS[i]}/${anual ? 'ano' : 'mes'}` : ''}">${t('Escolher')} ${t(nome)}</a></div>`;
+    const nota = anual ? t('Sai por {0} ao mês').replace('{0}', dinheiro(ano / 12)) : t('Sem fidelidade');
+    const linhas = [t('Guarda cerca de {0} trabalhos').replace('{0}', guarda), t('Trabalhos sem limite'), t('Entrega com a sua marca'), ...(completo ? [t('Pedido de álbum e quadro'), t('Mensagem de um ano')] : [])];
+    return `<div class="plano"><h3>${t(nome)}</h3><p class="preco">${dinheiro(anual ? ano : mes)} <small>${t(anual ? 'por ano' : 'por mês')}</small></p><p class="nota">${nota}</p><p><strong>${gb} GB</strong> ${t('de espaço')}<br>${linhas.join('<br>')}</p><a href="painel/?lang=${idioma}#/plano/${ENDERECOS[i]}/${anual ? 'ano' : 'mes'}">${t('Escolher')} ${t(nome)}</a></div>`;
   }).join('');
 };
 $('mensal').addEventListener('click', () => { anual = false; mostrarPlanos(); });
 $('anual').addEventListener('click', () => { anual = true; mostrarPlanos(); });
 
-// Cadastro: ainda não envia nada
+// Cadastro: ainda não envia nem guarda nada, só abre o teste no painel de demonstração
 $('cadastro').addEventListener('submit', e => {
   e.preventDefault();
   const ok = $('estudio').value.trim() && /.+@.+\..+/.test($('email').value);
   $('aviso').className = ok ? '' : 'erro';
-  $('aviso').textContent = t(ok ? 'Tudo certo com os dados. Esta é uma versão de teste, então nada foi enviado.' : 'Preencha o nome do estúdio e um e-mail válido.');
+  $('aviso').textContent = ok ? '' : t('Preencha o nome do estúdio e um e-mail válido.');
+  if (ok) location.href = `painel/?lang=${idioma}`;
 });
 
 // Aplica o idioma na página toda
 const aplicarIdioma = () => {
   document.documentElement.lang = CONFIG[idioma].html;
   $('idioma').value = idioma;
-  document.querySelector('.entrar').href = `painel/?lang=${idioma}`;
+  document.querySelectorAll('.entrar, .testar').forEach(a => { a.href = `painel/?lang=${idioma}`; });
   $('c-preco').value = CONFIG[idioma].extra;
   $('aviso').textContent = '';
   traduzirPagina(); focar(); contar(); vestirEntrega(); calcular(); mostrarPlanos(); FILMES.forEach(f => { f.legendar(); f.parar(); });
